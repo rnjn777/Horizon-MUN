@@ -187,7 +187,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       transform-origin: left center;
       opacity: 0;
       pointer-events: none;
-      transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease-out;
+      transition: transform 2.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.1s ease-out;
       z-index: 20;
     }
     main > section.section-in-view::before {
@@ -195,21 +195,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       opacity: 1;
     }
 
-    /* Editorial scroll reveal animations */
+    /* Long cinematic scroll reveal animations for glassmorphism tiles & typography */
     .reveal-on-scroll,
     [data-reveal] {
       opacity: 0;
-      transform: translate3d(0, 44px, 0) scale(0.98);
+      transform: translate3d(0, 108px, 0) scale(0.93);
       transition:
-        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
+        opacity 2.15s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 2.45s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 2.15s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.45s ease,
+        box-shadow 0.45s ease;
+      will-change: opacity, transform, filter;
     }
-    [data-reveal="left"] { transform: translate3d(-52px, 0, 0); }
-    [data-reveal="right"] { transform: translate3d(52px, 0, 0); }
-    [data-reveal="scale"] { transform: translate3d(0, 32px, 0) scale(0.91); }
-    [data-reveal="blur"] { transform: translate3d(0, 30px, 0) scale(0.98); filter: blur(8px); }
+    [data-reveal="left"] { transform: translate3d(-118px, 26px, 0) scale(0.95); }
+    [data-reveal="right"] { transform: translate3d(118px, 26px, 0) scale(0.95); }
+    [data-reveal="scale"] { transform: translate3d(0, 74px, 0) scale(0.84); }
+    [data-reveal="blur"] { transform: translate3d(0, 68px, 0) scale(0.94); filter: blur(18px); }
+    [data-reveal="clip-rise"] { transform: translate3d(0, 56px, 0) skewY(2deg); filter: blur(8px); }
 
     .reveal-on-scroll.is-visible,
     [data-reveal].is-visible {
@@ -222,7 +225,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .svg-draw-line path {
       stroke-dasharray: 260;
       stroke-dashoffset: 260;
-      transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      transition: stroke-dashoffset 2.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
     }
     .svg-draw-line.is-visible path,
     .is-visible .svg-draw-line path {
@@ -267,15 +270,191 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       text-transform: uppercase;
       color: #9CC8FF;
     }
+    @keyframes glassEdgeGlide {
+      0% { transform: translateX(-110%); opacity: 0.15; }
+      45% { opacity: 0.95; }
+      100% { transform: translateX(110%); opacity: 0.25; }
+    }
     .glass-panel {
-      background: linear-gradient(155deg, rgba(13, 33, 74, 0.72) 0%, rgba(5, 13, 32, 0.88) 100%);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(118, 174, 255, 0.18);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 54px rgba(0, 0, 0, 0.45);
-      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(150deg, rgba(16, 40, 90, 0.54) 0%, rgba(7, 19, 46, 0.72) 52%, rgba(4, 10, 26, 0.84) 100%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid rgba(135, 194, 255, calc(0.20 + var(--scroll-glow, 0) * 0.24));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, calc(0.12 + var(--scroll-glow, 0) * 0.12)),
+        inset 0 -1px 0 rgba(78, 148, 255, 0.08),
+        0 24px 60px rgba(0, 0, 0, 0.52);
+      border-radius: 16px;
+    }
+    .glass-panel:not([data-reveal]),
+    .glass-panel.reveal-settled {
+      transition: border-color 0.45s ease, box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-panel[data-reveal]:not(.reveal-settled),
+    .countdown-tile[data-reveal]:not(.reveal-settled) {
+      transition:
+        opacity 2.2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 2.5s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 2.2s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.45s ease,
+        box-shadow 0.45s ease;
+    }
+    .glass-panel::before,
+    .countdown-tile::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(168, 214, 255, 0.55), transparent);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .glass-panel.is-visible::before,
+    .countdown-tile.is-visible::before {
+      animation: glassEdgeGlide 2.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .glass-panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(120, 188, 255, 0.16), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 2;
+      pointer-events: none;
     }
     .glass-panel:hover {
-      border-color: rgba(120, 186, 255, 0.42);
+      border-color: rgba(138, 202, 255, 0.52);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 30px 72px rgba(2, 10, 28, 0.68),
+        0 0 38px rgba(68, 140, 255, 0.18);
+    }
+    .glass-panel:hover::after {
+      opacity: 1;
+    }
+    .section-glass-wrap {
+      background: linear-gradient(165deg, rgba(10, 26, 62, 0.44) 0%, rgba(5, 13, 33, 0.66) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(125, 184, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 28px 68px rgba(0, 0, 0, 0.48);
+      border-radius: 22px;
+    }
+    .countdown-tile {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(19, 48, 104, 0.62) 0%, rgba(7, 17, 42, 0.82) 100%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid rgba(145, 202, 255, calc(0.22 + var(--scroll-glow, 0) * 0.26));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 52px rgba(0, 0, 0, 0.5);
+      border-radius: 16px;
+    }
+    .countdown-tile:not([data-reveal]),
+    .countdown-tile.reveal-settled {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+    }
+    .countdown-tile:hover {
+      transform: translateY(-4px);
+      border-color: rgba(232, 93, 63, 0.55);
+    }
+    .scroll-img-parallax {
+      will-change: transform;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-glass-dock {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(16, 42, 96, 0.42) 0%, rgba(7, 17, 44, 0.56) 55%, rgba(4, 10, 28, 0.68) 100%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid rgba(154, 208, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(88, 158, 255, 0.08),
+        0 18px 48px rgba(1, 6, 20, 0.55);
+      transition:
+        max-width 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        padding 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.45s ease,
+        border-color 0.45s ease,
+        box-shadow 0.45s ease;
+    }
+    .nav-glass-dock::before {
+      content: '';
+      position: absolute;
+      inset: 0 12% auto 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(190, 226, 255, 0.58), transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .nav-glass-dock::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(132, 202, 255, 0.16), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .nav-glass-dock:hover::after {
+      opacity: 1;
+    }
+    #site-header.is-scrolled .nav-glass-dock {
+      max-width: 54rem;
+      background: linear-gradient(135deg, rgba(10, 26, 66, 0.72) 0%, rgba(4, 11, 30, 0.84) 100%);
+      border-color: rgba(124, 194, 255, 0.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.26),
+        0 22px 56px rgba(1, 5, 18, 0.72),
+        0 0 32px rgba(56, 189, 248, 0.12);
+    }
+    .nav-pill-link {
+      position: relative;
+      z-index: 2;
+      padding: 0.42rem 0.92rem;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      color: rgba(212, 229, 255, 0.78);
+      transition: color 0.3s ease, background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .nav-pill-link:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .nav-pill-link.is-active {
+      color: #FFFFFF;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(94, 155, 255, 0.12) 100%);
+      border-color: rgba(176, 218, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px rgba(32, 120, 255, 0.18);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glass-panel,
+      .countdown-tile,
+      .nav-glass-dock,
+      .nav-pill-link,
+      .scroll-img-parallax,
+      .reveal-on-scroll,
+      [data-reveal] {
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+      }
+      .glass-panel.is-visible::before,
+      .countdown-tile.is-visible::before {
+        animation: none !important;
+      }
+      .glass-panel::after,
+      .nav-glass-dock::after {
+        display: none;
+      }
     }
 
     /* Subtle dark blue scrollbar */
@@ -341,73 +520,85 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <div id="custom-cursor" class="custom-cursor hidden lg:block" aria-hidden="true"></div>
 
-  <!-- SECTION 01 — Sticky Editorial Navigation -->
-  <header id="site-header" class="sticky top-0 z-40 bg-surface/85 backdrop-blur-md border-b border-outline">
-    <div id="scroll-progress-bar" class="h-1 bg-gradient-to-r from-secondary via-primary to-accent-gold w-0 transition-[width] duration-75 origin-left" aria-hidden="true"></div>
-    <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
-      <a href="#hero" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
-        <span class="w-2.5 h-8 bg-primary block transition-transform duration-state-change group-hover:scale-y-110"></span>
-        <span class="flex flex-col leading-none">
-          <span class="font-title font-black text-title-md tracking-[0.14em] uppercase text-on-surface">HORIZON</span>
-          <span class="font-title font-extrabold text-label-sm tracking-[0.22em] uppercase text-secondary">MUN · 2K27</span>
+  <!-- SECTION 01 — Floating Minimal Glassmorphism Navigation -->
+  <header id="site-header" class="sticky top-0 z-40 pt-3 sm:pt-4 px-4 sm:px-6 pointer-events-none">
+    <div class="nav-glass-dock pointer-events-auto max-w-6xl mx-auto rounded-full px-4 sm:px-5 py-2 flex items-center justify-between gap-4">
+      <a href="#hero" class="relative z-10 flex items-center gap-2.5 group pl-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary rounded-full">
+        <span class="w-2 h-2 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38BDF8] transition-transform duration-state-change group-hover:scale-125" aria-hidden="true"></span>
+        <span class="flex items-baseline gap-2 leading-none">
+          <span class="font-title font-black text-[14px] tracking-[0.18em] uppercase text-chrome">HORIZON</span>
+          <span class="font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-secondary/90">2K27</span>
         </span>
       </a>
 
-      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
-        <a href="#about" class="font-label text-label-lg uppercase tracking-wider text-on-surface hover:text-secondary transition-colors duration-state-change">About</a>
-        <a href="#notes" class="font-label text-label-lg uppercase tracking-wider text-on-surface hover:text-secondary transition-colors duration-state-change">Notes</a>
-        <a href="#committees" class="font-label text-label-lg uppercase tracking-wider text-on-surface hover:text-secondary transition-colors duration-state-change">Committees</a>
-        <a href="#protocols" class="font-label text-label-lg uppercase tracking-wider text-on-surface hover:text-secondary transition-colors duration-state-change">Protocols</a>
-        <a href="#experience" class="font-label text-label-lg uppercase tracking-wider text-on-surface hover:text-secondary transition-colors duration-state-change">Experience</a>
-        <a href="#roadmap" class="font-label text-label-lg uppercase tracking-wider text-on-surface hover:text-secondary transition-colors duration-state-change">Roadmap</a>
-        <a href="#faq" class="font-label text-label-lg uppercase tracking-wider text-on-surface hover:text-secondary transition-colors duration-state-change">FAQ</a>
+      <nav aria-label="Primary navigation" class="relative z-10 hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-[#030A18]/40 border border-white/[0.08]">
+        <a href="#countdown" data-nav="countdown" class="nav-pill-link font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">Calendar</a>
+        <a href="#about" data-nav="about" class="nav-pill-link font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">About</a>
+        <a href="#committees" data-nav="committees" class="nav-pill-link font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">Committees</a>
+        <a href="#registration" data-nav="registration" class="nav-pill-link font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">Admissions</a>
+        <a href="#faq" data-nav="faq" class="nav-pill-link font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">FAQ</a>
       </nav>
 
-      <div class="flex items-center gap-gutter-md">
+      <div class="relative z-10 flex items-center">
         <!-- COMPONENT: button-primary -->
-        <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="magnetic-btn group inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-none border border-primary hover:bg-[#f15a48] transition-all duration-state-change ease-state-change hover:-translate-y-0.5 shadow-[0_0_24px_rgba(232,74,56,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider">Register</span>
-          <span class="material-symbols-outlined text-title-md transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">north_east</span>
+        <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="magnetic-btn group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-white to-[#DCEBFF] text-[#041129] px-4 sm:px-5 py-2 font-title font-extrabold text-[11px] uppercase tracking-[0.16em] shadow-[0_0_24px_rgba(147,197,253,0.42)] hover:scale-[1.03] hover:shadow-[0_0_34px_rgba(147,197,253,0.72)] transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]">
+          <span data-design-text-token="label-lg">Register</span>
+          <span class="material-symbols-outlined text-[15px] transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">north_east</span>
         </a>
+      </div>
+
+      <!-- Subtle embedded bottom-bezel scroll laser progress -->
+      <div class="pointer-events-none absolute inset-x-7 bottom-0 h-[1.5px] overflow-hidden rounded-full bg-white/[0.06]" aria-hidden="true">
+        <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-[#38BDF8] via-[#A6CBFF] to-primary transition-[width] duration-75 origin-left"></div>
       </div>
     </div>
   </header>
 
   <!-- Vertical Section Progress Rail (Desktop) -->
-  <aside aria-label="Section index" class="hidden xl:flex fixed left-gutter-lg top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-gutter-md">
+  <aside aria-label="Section index" class="hidden xl:flex fixed left-gutter-lg top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-gutter-sm py-3 px-2 rounded-full bg-[#06142C]/55 backdrop-blur-md border border-white/10">
     <a href="#hero" data-rail="hero" class="rail-dot font-label text-label-sm font-semibold text-on-surface flex items-center gap-gutter-xs hover:text-secondary transition-colors">
       <span class="rail-indicator w-2.5 h-2.5 rounded-full border border-secondary bg-primary transition-all duration-300"></span>
       <span>01</span>
     </a>
-    <div class="w-px h-6 bg-outline" aria-hidden="true"></div>
-    <a href="#about" data-rail="about" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
+    <div class="w-px h-4 bg-outline" aria-hidden="true"></div>
+    <a href="#countdown" data-rail="countdown" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
       <span class="rail-indicator w-2.5 h-2.5 rounded-full border border-outline bg-surface-container transition-all duration-300"></span>
       <span>02</span>
     </a>
-    <div class="w-px h-6 bg-outline" aria-hidden="true"></div>
-    <a href="#committees" data-rail="committees" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
+    <div class="w-px h-4 bg-outline" aria-hidden="true"></div>
+    <a href="#about" data-rail="about" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
       <span class="rail-indicator w-2.5 h-2.5 rounded-full border border-outline bg-surface-container transition-all duration-300"></span>
       <span>03</span>
     </a>
-    <div class="w-px h-5 bg-outline" aria-hidden="true"></div>
-    <a href="#protocols" data-rail="protocols" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
+    <div class="w-px h-4 bg-outline" aria-hidden="true"></div>
+    <a href="#committees" data-rail="committees" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
       <span class="rail-indicator w-2.5 h-2.5 rounded-full border border-outline bg-surface-container transition-all duration-300"></span>
       <span>04</span>
     </a>
-    <div class="w-px h-5 bg-outline" aria-hidden="true"></div>
-    <a href="#experience" data-rail="experience" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
+    <div class="w-px h-4 bg-outline" aria-hidden="true"></div>
+    <a href="#protocols" data-rail="protocols" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
       <span class="rail-indicator w-2.5 h-2.5 rounded-full border border-outline bg-surface-container transition-all duration-300"></span>
       <span>05</span>
     </a>
-    <div class="w-px h-5 bg-outline" aria-hidden="true"></div>
-    <a href="#roadmap" data-rail="roadmap" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
+    <div class="w-px h-4 bg-outline" aria-hidden="true"></div>
+    <a href="#experience" data-rail="experience" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
       <span class="rail-indicator w-2.5 h-2.5 rounded-full border border-outline bg-surface-container transition-all duration-300"></span>
       <span>06</span>
     </a>
-    <div class="w-px h-5 bg-outline" aria-hidden="true"></div>
-    <a href="#faq" data-rail="faq" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
+    <div class="w-px h-4 bg-outline" aria-hidden="true"></div>
+    <a href="#roadmap" data-rail="roadmap" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
       <span class="rail-indicator w-2.5 h-2.5 rounded-full border border-outline bg-surface-container transition-all duration-300"></span>
       <span>07</span>
+    </a>
+    <div class="w-px h-4 bg-outline" aria-hidden="true"></div>
+    <a href="#registration" data-rail="registration" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
+      <span class="rail-indicator w-2.5 h-2.5 rounded-full border border-outline bg-surface-container transition-all duration-300"></span>
+      <span>08</span>
+    </a>
+    <div class="w-px h-4 bg-outline" aria-hidden="true"></div>
+    <a href="#faq" data-rail="faq" class="rail-dot font-label text-label-sm text-on-surface-variant flex items-center gap-gutter-xs hover:text-on-surface transition-colors">
+      <span class="rail-indicator w-2.5 h-2.5 rounded-full border border-outline bg-surface-container transition-all duration-300"></span>
+      <span>09</span>
     </a>
   </aside>
 
@@ -431,7 +622,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="hero-bar-anim w-24 h-[3px] rounded-full bg-gradient-to-r from-transparent via-[#5CE0FF] to-transparent shadow-[0_0_20px_rgba(56,189,248,0.9)] my-gutter-md sm:my-gutter-lg" aria-hidden="true"></div>
 
         <p style="--hero-delay:200ms;" class="hero-stagger font-body font-normal text-[16px] sm:text-[18px] leading-[1.7] text-[#D7E6FF]/90 max-w-2xl text-pretty mb-gutter-lg sm:mb-gutter-xl">
-          A space for ideas, debate, and dialogue — uniting student delegates online across four distinct chambers: <span class="text-white font-semibold">UNSC</span>, <span class="text-white font-semibold">Lok Sabha</span>, <span class="text-white font-semibold">MCUCC</span>, and <span class="text-white font-semibold">IPL Auction</span>.
+          A space for ideas, debate, and dialogue — uniting student delegates online across four distinct committees: <span class="text-white font-semibold">UNSC</span>, <span class="text-white font-semibold">Lok Sabha</span>, <span class="text-white font-semibold">MCUCC</span>, and <span class="text-white font-semibold">IPL Auction</span>.
         </p>
 
         <div style="--hero-delay:300ms;" class="hero-stagger flex flex-col sm:flex-row items-center justify-center gap-gutter-md">
@@ -439,28 +630,135 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-lg">Register Now</span>
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
           </a>
-          <a href="#committees" class="inline-flex items-center gap-gutter-xs px-7 py-3.5 rounded-full border border-white/20 bg-[#071633]/65 backdrop-blur-md text-[#DCEBFF] font-label font-bold text-[12px] uppercase tracking-[0.18em] hover:border-[#38BDF8] hover:text-white transition-all duration-state-change">
-            <span>Explore Chambers</span>
+          <a href="#committees" class="inline-flex items-center gap-gutter-xs px-7 py-3.5 rounded-full border border-white/25 bg-[#071633]/55 backdrop-blur-lg text-[#DCEBFF] font-label font-bold text-[12px] uppercase tracking-[0.18em] hover:border-[#38BDF8] hover:text-white transition-all duration-state-change shadow-[0_8px_28px_rgba(0,0,0,0.35)]">
+            <span>Explore Committees</span>
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
 
         <!-- Scroll Indicator over Earth's upper horizon -->
         <div style="--hero-delay:420ms;" class="hero-stagger mt-auto pt-12 sm:pt-20">
-          <a href="#about" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Scroll to About the Conference" class="hero-float-arrow inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#06142C]/75 backdrop-blur-md text-white border border-white/25 hover:border-[#38BDF8] hover:bg-[#0D2754]/90 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+          <a href="#countdown" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Scroll to Summit Countdown and Calendar" class="hero-float-arrow inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#06142C]/75 backdrop-blur-md text-white border border-white/25 hover:border-[#38BDF8] hover:bg-[#0D2754]/90 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_downward</span>
           </a>
         </div>
       </div>
     </section>
 
+    <!-- SECTION 02B — Summit Countdown & Calendar -->
+    <section id="countdown" class="bg-surface/35 backdrop-blur-sm border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
+        <div class="section-glass-wrap p-gutter-xl sm:p-gutter-2xl relative overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Left Column: Live Opening Countdown -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg scroll-float" data-float="0.16" data-reveal="left">
+              <div class="flex flex-col items-start gap-gutter-xs">
+                <span class="eyebrow-pill">Time Left · Gavel Drops</span>
+                <h2 class="leading-[0.98] uppercase text-balance mt-gutter-xs">
+                  <span class="block font-title font-black text-[30px] sm:text-[38px] tracking-[-0.025em] text-chrome">Opening In</span>
+                  <span class="block font-headline text-[46px] sm:text-[60px] tracking-[0.02em] text-gradient-blue mt-1">3 January 2027</span>
+                </h2>
+                <p class="font-body text-[15px] leading-[1.7] text-[#B9CAE6] max-w-lg mt-gutter-xs">
+                  Live orbital clock synchronized to the opening gavel at <span class="text-white font-semibold">09:00 IST</span>. Four committees convene concurrently online.
+                </p>
+              </div>
+
+              <!-- Live 4-Unit Glassmorphic Clock -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md" role="timer" aria-label="Countdown to Horizon MUN 2K27 Opening Ceremony">
+                <div class="countdown-tile p-gutter-lg text-center">
+                  <span id="cd-days" class="block font-headline text-[42px] sm:text-[50px] leading-none text-chrome tabular-nums">--</span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-secondary block mt-2">Days</span>
+                </div>
+                <div class="countdown-tile p-gutter-lg text-center">
+                  <span id="cd-hours" class="block font-headline text-[42px] sm:text-[50px] leading-none text-gradient-blue tabular-nums">--</span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-secondary block mt-2">Hours</span>
+                </div>
+                <div class="countdown-tile p-gutter-lg text-center">
+                  <span id="cd-mins" class="block font-headline text-[42px] sm:text-[50px] leading-none text-chrome tabular-nums">--</span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-secondary block mt-2">Minutes</span>
+                </div>
+                <div class="countdown-tile p-gutter-lg text-center">
+                  <span id="cd-secs" class="block font-headline text-[42px] sm:text-[50px] leading-none text-primary tabular-nums">--</span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-secondary block mt-2">Seconds</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="magnetic-btn inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-6 py-3 rounded-full font-title font-bold text-[12px] uppercase tracking-[0.16em] shadow-[0_0_24px_rgba(232,74,56,0.34)] hover:bg-[#f15a48] transition-all">
+                  <span>Reserve Your Seat</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
+                </a>
+                <a href="#registration" class="inline-flex items-center gap-gutter-xs px-6 py-3 rounded-full border border-white/20 bg-[#081A3D]/60 backdrop-blur-md font-mono text-[11px] uppercase tracking-[0.16em] text-[#DCEBFF] hover:border-secondary hover:text-white transition-all">
+                  <span>View Admissions</span>
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_downward</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Summit Calendar Milestones -->
+            <div class="lg:col-span-6 scroll-float" data-float="-0.16" data-reveal="right" data-delay="120">
+              <div class="glass-panel p-gutter-xl flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between border-b border-white/10 pb-gutter-sm">
+                  <span class="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-secondary">Summit Calendar · Key Dates</span>
+                  <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#DCEBFF]">
+                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    Admissions Active
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-gutter-sm">
+                  <div class="glass-panel p-gutter-md flex items-start justify-between gap-gutter-md">
+                    <div>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-primary font-bold">Active Now</span>
+                      <h3 class="font-title font-extrabold text-[17px] text-white uppercase tracking-[-0.01em] mt-0.5">Registration &amp; Matrix Selection Live</h3>
+                      <p class="font-body text-[13.5px] text-[#B9CAE6] mt-1">Individual delegates and institutional delegations may submit preferences across all four committees.</p>
+                    </div>
+                    <span class="font-mono text-[11px] text-secondary shrink-0">STAGE 01</span>
+                  </div>
+
+                  <div class="glass-panel p-gutter-md flex items-start justify-between gap-gutter-md">
+                    <div>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-secondary font-bold">December 20, 2026</span>
+                      <h3 class="font-title font-extrabold text-[17px] text-white uppercase tracking-[-0.01em] mt-0.5">First Wave Portfolio Allocations</h3>
+                      <p class="font-body text-[13.5px] text-[#B9CAE6] mt-1">UNSC delegations, Lok Sabha portfolios, MCUCC characters, and IPL franchise assignments dispatched.</p>
+                    </div>
+                    <span class="font-mono text-[11px] text-secondary shrink-0">STAGE 02</span>
+                  </div>
+
+                  <div class="glass-panel p-gutter-md flex items-start justify-between gap-gutter-md">
+                    <div>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-secondary font-bold">December 28, 2026</span>
+                      <h3 class="font-title font-extrabold text-[17px] text-white uppercase tracking-[-0.01em] mt-0.5">Position Papers &amp; Directives</h3>
+                      <p class="font-body text-[13.5px] text-[#B9CAE6] mt-1">Recommended submission milestone for pre-conference research briefs ahead of Executive Board review.</p>
+                    </div>
+                    <span class="font-mono text-[11px] text-secondary shrink-0">STAGE 03</span>
+                  </div>
+
+                  <div class="glass-panel p-gutter-md flex items-start justify-between gap-gutter-md border-primary/35">
+                    <div>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F59E0B] font-bold">January 3, 2027</span>
+                      <h3 class="font-title font-extrabold text-[17px] text-white uppercase tracking-[-0.01em] mt-0.5">One-Day Summit &amp; Awards Gala</h3>
+                      <p class="font-body text-[13.5px] text-[#B9CAE6] mt-1">Opening Ceremony, live committee debate sessions, closing resolutions, and Delegate Awards announcement.</p>
+                    </div>
+                    <span class="font-mono text-[11px] text-primary shrink-0 font-bold">FINALE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 03 — About The Conference -->
-    <section id="about" class="bg-surface-container-low/46 backdrop-blur-[1px] border-b border-outline">
+    <section id="about" class="bg-surface-container-low/38 backdrop-blur-sm border-b border-white/10">
       <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
           <!-- Left Column: Eyebrow, Mixed-Weight Headline & Spec Strip -->
-          <div class="lg:col-span-5 flex flex-col gap-gutter-lg" data-reveal="left">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg scroll-float" data-float="0.14" data-reveal="left">
             <div class="flex flex-col items-start gap-gutter-sm">
               <span class="eyebrow-pill">01 · The Conference</span>
               <h2 class="leading-[1.0] uppercase text-balance mt-gutter-xs">
@@ -484,20 +782,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div>
                 <span class="block font-headline text-[28px] sm:text-[32px] leading-none text-accent-gold">04</span>
-                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-secondary block mt-1">Chambers</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-secondary block mt-1">Committees</span>
               </div>
             </div>
           </div>
 
           <!-- Right Column: Lead Editorial Copy & Glass Showcase -->
-          <div class="lg:col-span-7 flex flex-col gap-gutter-xl" data-reveal="up" data-delay="120">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg border-t border-white/10 pt-gutter-lg">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xl scroll-float" data-float="-0.12" data-reveal="up" data-delay="120">
+            <div class="glass-panel p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
               <p class="border-l-2 border-[#38BDF8] pl-gutter-md font-body font-medium text-[17px] leading-[1.7] text-[#F4EFE5] text-pretty">
                 THE HORIZON MUN 2K27 is an online youth-led Model United Nations conference taking place on 3 January 2027, bringing students together to debate global, national, and crisis agendas.
               </p>
               <div class="flex flex-col justify-between gap-gutter-md">
                 <p class="font-body text-[15px] leading-[1.75] text-[#B9CAE6] text-pretty">
-                  Designed as an accessible space for dialogue, research, and parliamentary procedure, the conference invites delegates to step into the shoes of decision-makers across four distinct chambers.
+                  Designed as an accessible space for dialogue, research, and parliamentary procedure, the conference invites delegates to step into the shoes of decision-makers across four distinct committees.
                 </p>
                 <a href="#notes" class="inline-flex items-center gap-gutter-xs font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent-gold hover:text-white transition-colors">
                   <span>Read Founder's &amp; Horizon MUN Notes</span>
@@ -508,7 +806,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="glass-panel p-gutter-sm overflow-hidden" data-reveal="scale" data-delay="180">
               <div class="overflow-hidden rounded-lg">
-                <img src="images/about_collaboration.jpg" alt="Young delegates collaborating over printed position papers and laptops" class="w-full aspect-[16/9] object-cover">
+                <img src="images/about_collaboration.jpg" alt="Young delegates collaborating over printed position papers and laptops" data-img-parallax="0.12" class="scroll-img-parallax w-full aspect-[16/9] object-cover">
               </div>
               <div class="pt-gutter-sm px-gutter-sm pb-gutter-xs flex items-center justify-between gap-gutter-md">
                 <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-on-surface-variant">Fig. 01 — Collaborative Resolution Drafting</span>
@@ -525,7 +823,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- SECTION 03B — Founder's Note & Horizon MUN Note -->
-    <section id="notes" class="bg-surface/40 backdrop-blur-[1px] border-b border-outline">
+    <section id="notes" class="bg-surface/35 backdrop-blur-sm border-b border-white/10">
       <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
 
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-white/10 pb-gutter-lg mb-gutter-xl">
@@ -565,13 +863,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-stretch">
                 <div class="sm:col-span-5">
                   <div class="h-full overflow-hidden rounded-xl border border-accent-gold/40 bg-[#040B1C] shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
-                    <img src="images/founder_ayaan_chawla.jpg" alt="Ayaan Chawla, Founder of Horizon MUN" class="w-full h-full min-h-[260px] object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                    <img src="images/founder_ayaan_chawla.jpg" alt="Ayaan Chawla, Founder of Horizon MUN" data-img-parallax="0.10" class="scroll-img-parallax w-full h-full min-h-[260px] object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]">
                   </div>
                 </div>
 
                 <div class="sm:col-span-7 flex flex-col justify-center">
                   <span class="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent-gold mb-gutter-sm block">About The Founder</span>
-                  <blockquote class="relative rounded-xl bg-[#030917]/92 border border-white/10 border-l-2 border-l-accent-gold/80 p-gutter-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                  <blockquote class="glass-panel relative rounded-xl border-l-2 border-l-accent-gold/80 p-gutter-lg">
                     <span class="font-headline text-[42px] leading-none text-white/15 absolute top-3 right-4 select-none" aria-hidden="true">”</span>
                     <p class="font-body text-[14.5px] sm:text-[15px] leading-[1.78] text-[#E6EEFC] text-pretty">
                       “As the Founder of Horizon MUN, drawing upon my experience of 25+ Model United Nations conferences and internships, I aspire to establish a platform where knowledge transcends boundaries, diplomacy fosters understanding, and kindness prevails alongside conviction. My vision is to empower young voices, cultivate intellectual curiosity, nurture confident leaders, and instil the values of mutual respect, critical thinking, and global awareness, making every delegate’s experience meaningful, transformative, and truly unforgettable.”
@@ -631,87 +929,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- SECTION 03B — Live Gavel Countdown ("Time Left" Section) -->
-    <section id="countdown" class="bg-surface-container-low/48 backdrop-blur-[1px] border-b border-outline">
-      <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
-        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12" data-reveal="up">
-          <div>
-            <div class="eyebrow-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full mb-5">
-              <span class="w-2 h-2 rounded-full bg-[#e84a38] animate-pulse"></span>
-              <span class="font-mono text-[11px] font-semibold tracking-[0.22em] uppercase text-[#93c5fd]">TIME LEFT · GAVEL DROPS 3 JANUARY 2027</span>
-            </div>
-            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-wide leading-[0.98] text-chrome">
-              COUNTDOWN TO THE <span class="text-gradient-blue">OPENING GAVEL</span>
-            </h2>
-          </div>
-          <p class="font-sans text-sm sm:text-base text-slate-300/90 max-w-xl leading-relaxed">
-            Every committee brief, diplomatic bloc, and opening speech converges on <span class="text-white font-semibold">3 January 2027 (09:00 AM IST)</span> — hosted 100% online across UNSC, Lok Sabha, MCUCC, and IPL Auction.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
-          <div class="glass-panel rounded-2xl p-6 sm:p-8 relative overflow-hidden border border-[#5e9bff]/25" data-countdown-card>
-            <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#5e9bff]/80 via-[#93c5fd] to-transparent"></div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-[#93c5fd]">01 · DAYS</span>
-              <span class="text-outline-num font-display text-3xl sm:text-4xl leading-none select-none">D</span>
-            </div>
-            <div id="cd-days" class="font-display text-5xl sm:text-6xl lg:text-7xl tracking-tight tabular-nums text-chrome leading-none mb-2">--</div>
-            <p class="font-sans text-xs sm:text-sm text-slate-400">Days remaining until Day 1</p>
-          </div>
-
-          <div class="glass-panel rounded-2xl p-6 sm:p-8 relative overflow-hidden border border-[#5e9bff]/25" data-countdown-card>
-            <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#93c5fd] via-[#5e9bff]/80 to-transparent"></div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-[#93c5fd]">02 · HOURS</span>
-              <span class="text-outline-num font-display text-3xl sm:text-4xl leading-none select-none">H</span>
-            </div>
-            <div id="cd-hours" class="font-display text-5xl sm:text-6xl lg:text-7xl tracking-tight tabular-nums text-gradient-blue leading-none mb-2">--</div>
-            <p class="font-sans text-xs sm:text-sm text-slate-400">Hours to opening roll call</p>
-          </div>
-
-          <div class="glass-panel rounded-2xl p-6 sm:p-8 relative overflow-hidden border border-[#5e9bff]/25" data-countdown-card>
-            <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#5e9bff]/80 via-[#e84a38]/75 to-transparent"></div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-[#93c5fd]">03 · MINUTES</span>
-              <span class="text-outline-num font-display text-3xl sm:text-4xl leading-none select-none">M</span>
-            </div>
-            <div id="cd-mins" class="font-display text-5xl sm:text-6xl lg:text-7xl tracking-tight tabular-nums text-chrome leading-none mb-2">--</div>
-            <p class="font-sans text-xs sm:text-sm text-slate-400">Minutes into final readiness</p>
-          </div>
-
-          <div class="glass-panel rounded-2xl p-6 sm:p-8 relative overflow-hidden border border-[#e84a38]/35" data-countdown-card>
-            <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#e84a38] via-[#fb923c] to-transparent"></div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-[#fca5a5]">04 · SECONDS</span>
-              <span class="text-outline-num font-display text-3xl sm:text-4xl leading-none select-none">S</span>
-            </div>
-            <div id="cd-secs" class="font-display text-5xl sm:text-6xl lg:text-7xl tracking-tight tabular-nums text-[#ff8a7a] leading-none mb-2">--</div>
-            <p class="font-sans text-xs sm:text-sm text-slate-400">Live clock · IST (UTC+05:30)</p>
-          </div>
-        </div>
-
-        <div class="glass-panel rounded-2xl px-6 py-5 border border-[#5e9bff]/20 flex flex-col md:flex-row md:items-center md:justify-between gap-4" data-reveal="up" data-delay="180">
-          <div class="flex items-center gap-3">
-            <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-            <span id="cd-status" class="font-mono text-xs sm:text-sm tracking-wider uppercase text-slate-200 tabular-nums">
-              OPENING IN: --d --h --m --s · GAVEL DROPS 03 JAN 2027 · 100% ONLINE
-            </span>
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="#admissions" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#5e9bff]/40 bg-[#0b1836]/75 hover:bg-[#132652] text-xs font-mono font-semibold uppercase tracking-wider text-[#bfdbfe] transition">
-              Admissions &amp; Calendar
-            </a>
-            <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#e84a38] hover:bg-[#d63e2d] text-xs font-mono font-bold uppercase tracking-wider text-white shadow-lg shadow-[#e84a38]/25 transition">
-              Register Now
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- SECTION 04 — Committees (4 Distinct Editorial Cards) -->
-    <section id="committees" class="bg-surface/42 backdrop-blur-[1px] border-b border-outline">
+    <section id="committees" class="bg-surface/38 backdrop-blur-sm border-b border-white/10">
       <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
 
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-white/10 pb-gutter-lg mb-gutter-xl">
@@ -723,7 +942,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </h2>
           </div>
           <p class="font-body text-[15px] leading-[1.7] text-[#B9CAE6] max-w-md text-pretty" data-reveal="right" data-delay="100">
-            Four distinct chambers, each with its own format and procedural depth. Click any card to inspect its provisional agenda.
+            Four distinct committees, each with its own format and procedural depth. Click any card to inspect its provisional agenda.
           </p>
         </div>
 
@@ -735,7 +954,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="h-1 w-full bg-gradient-to-r from-[#38BDF8] via-[#5E9BFF] to-transparent"></div>
             <div class="overflow-hidden border-b border-white/10 relative">
               <span class="absolute top-gutter-md left-gutter-md z-10 bg-[#040B1C]/80 backdrop-blur-md text-[#A6CBFF] border border-[#5E9BFF]/40 rounded-full px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em]">01 · Geopolitical</span>
-              <img src="images/committee_unsc.jpg" alt="United Nations Security Council chamber" class="w-full aspect-[16/10] object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+              <img src="images/committee_unsc.jpg" alt="United Nations Security Council committee room" data-img-parallax="0.10" class="scroll-img-parallax w-full aspect-[16/10] object-cover transition-transform duration-500 ease-out group-hover:scale-105">
             </div>
             <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
               <div>
@@ -768,7 +987,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="h-1 w-full bg-gradient-to-r from-[#E8C270] via-[#FDE68A] to-transparent"></div>
             <div class="overflow-hidden border-b border-white/10 relative">
               <span class="absolute top-gutter-md left-gutter-md z-10 bg-[#040B1C]/80 backdrop-blur-md text-[#F4D992] border border-[#E8C270]/45 rounded-full px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em]">02 · Parliamentary</span>
-              <img src="images/committee_loksabha.jpg" alt="Indian Parliamentary Lok Sabha chamber" class="w-full aspect-[16/10] object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+              <img src="images/committee_loksabha.jpg" alt="Indian Parliamentary Lok Sabha committee hall" data-img-parallax="0.10" class="scroll-img-parallax w-full aspect-[16/10] object-cover transition-transform duration-500 ease-out group-hover:scale-105">
             </div>
             <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
               <div>
@@ -801,7 +1020,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="h-1 w-full bg-gradient-to-r from-[#E84A38] via-[#FF7A66] to-transparent"></div>
             <div class="overflow-hidden border-b border-white/10 relative">
               <span class="absolute top-gutter-md left-gutter-md z-10 bg-[#1B070B]/85 backdrop-blur-md text-[#FFDAD5] border border-[#E84A38]/55 rounded-full px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em]">03 · Continuous Crisis</span>
-              <img src="images/committee_mcucc.jpg" alt="Multiverse crisis editorial illustration" class="w-full aspect-[16/10] object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+              <img src="images/committee_mcucc.jpg" alt="Multiverse crisis editorial illustration" data-img-parallax="0.10" class="scroll-img-parallax w-full aspect-[16/10] object-cover transition-transform duration-500 ease-out group-hover:scale-105">
             </div>
             <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
               <div>
@@ -834,7 +1053,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="h-1 w-full bg-gradient-to-r from-[#F0723A] via-[#FBBF24] to-transparent"></div>
             <div class="overflow-hidden border-b border-white/10 relative">
               <span class="absolute top-gutter-md left-gutter-md z-10 bg-[#040B1C]/80 backdrop-blur-md text-[#FED7AA] border border-[#F0723A]/50 rounded-full px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em]">04 · Sports Strategy</span>
-              <img src="images/committee_ipl.jpg" alt="Cricket stadium floodlights and auction gavel" class="w-full aspect-[16/10] object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+              <img src="images/committee_ipl.jpg" alt="Cricket stadium floodlights and auction gavel" data-img-parallax="0.10" class="scroll-img-parallax w-full aspect-[16/10] object-cover transition-transform duration-500 ease-out group-hover:scale-105">
             </div>
             <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
               <div>
@@ -866,39 +1085,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- SECTION 04B — Interactive Chamber Rules & Debate Protocols -->
-    <section id="protocols" class="bg-surface-container-low/44 backdrop-blur-[1px] border-b border-outline">
+    <!-- SECTION 04B — Interactive Committee Rules & Debate Protocols -->
+    <section id="protocols" class="bg-surface-container-low/38 backdrop-blur-sm border-b border-white/10">
       <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
 
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-white/10 pb-gutter-lg mb-gutter-xl">
           <div data-reveal="left">
-            <span class="eyebrow-pill mb-gutter-sm">04 · Chamber Guide</span>
+            <span class="eyebrow-pill mb-gutter-sm">04 · Committee Guide</span>
             <h2 class="leading-[1.0] uppercase mt-gutter-xs">
               <span class="font-title font-black text-[34px] sm:text-[42px] lg:text-[48px] tracking-[-0.02em] text-chrome">How Each </span>
-              <span class="font-headline text-[42px] sm:text-[52px] lg:text-[62px] tracking-[0.02em] text-gradient-blue">Chamber Works</span>
+              <span class="font-headline text-[42px] sm:text-[52px] lg:text-[62px] tracking-[0.02em] text-gradient-blue">Committee Works</span>
             </h2>
           </div>
           <p class="font-body text-[15px] leading-[1.7] text-[#B9CAE6] max-w-md text-pretty" data-reveal="right" data-delay="100">
-            Select a chamber below to explore its procedural style, debate mechanics, and what delegates craft during sessions.
+            Select a committee below to explore its procedural style, debate mechanics, and what delegates craft during sessions.
           </p>
         </div>
 
-        <!-- Chamber Protocol Selector Tabs -->
+        <!-- Committee Protocol Selector Tabs -->
         <div role="tablist" aria-label="Committee debate protocol guide" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md mb-gutter-xl" data-reveal="up" data-delay="80">
-          <button type="button" role="tab" aria-selected="true" data-protocol-tab="unsc" class="protocol-tab rounded-xl bg-secondary text-on-secondary border border-secondary px-gutter-lg py-gutter-md text-left transition-all duration-state-change shadow-[0_8px_24px_rgba(94,155,255,0.28)]">
-            <span class="font-mono text-[10px] uppercase tracking-[0.2em] block opacity-85">Chamber 01</span>
+          <button type="button" role="tab" aria-selected="true" data-protocol-tab="unsc" class="protocol-tab backdrop-blur-md rounded-xl bg-secondary text-on-secondary border border-secondary px-gutter-lg py-gutter-md text-left transition-all duration-state-change shadow-[0_8px_24px_rgba(94,155,255,0.28)]">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] block opacity-85">Committee 01</span>
             <span class="font-title font-black text-[17px] uppercase tracking-tight">UNSC</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" data-protocol-tab="loksabha" class="protocol-tab rounded-xl bg-surface-container/85 text-on-surface border border-outline hover:border-accent-gold px-gutter-lg py-gutter-md text-left transition-all duration-state-change">
-            <span class="font-mono text-[10px] uppercase tracking-[0.2em] block text-on-surface-variant">Chamber 02</span>
+          <button type="button" role="tab" aria-selected="false" data-protocol-tab="loksabha" class="protocol-tab backdrop-blur-md rounded-xl bg-surface-container/85 text-on-surface border border-outline hover:border-accent-gold px-gutter-lg py-gutter-md text-left transition-all duration-state-change">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] block text-on-surface-variant">Committee 02</span>
             <span class="font-title font-black text-[17px] uppercase tracking-tight">Lok Sabha</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" data-protocol-tab="mcucc" class="protocol-tab rounded-xl bg-surface-container/85 text-on-surface border border-outline hover:border-primary px-gutter-lg py-gutter-md text-left transition-all duration-state-change">
-            <span class="font-mono text-[10px] uppercase tracking-[0.2em] block text-on-surface-variant">Chamber 03</span>
+          <button type="button" role="tab" aria-selected="false" data-protocol-tab="mcucc" class="protocol-tab backdrop-blur-md rounded-xl bg-surface-container/85 text-on-surface border border-outline hover:border-primary px-gutter-lg py-gutter-md text-left transition-all duration-state-change">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] block text-on-surface-variant">Committee 03</span>
             <span class="font-title font-black text-[17px] uppercase tracking-tight">MCUCC</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" data-protocol-tab="ipl" class="protocol-tab rounded-xl bg-surface-container/85 text-on-surface border border-outline hover:border-primary px-gutter-lg py-gutter-md text-left transition-all duration-state-change">
-            <span class="font-mono text-[10px] uppercase tracking-[0.2em] block text-on-surface-variant">Chamber 04</span>
+          <button type="button" role="tab" aria-selected="false" data-protocol-tab="ipl" class="protocol-tab backdrop-blur-md rounded-xl bg-surface-container/85 text-on-surface border border-outline hover:border-primary px-gutter-lg py-gutter-md text-left transition-all duration-state-change">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] block text-on-surface-variant">Committee 04</span>
             <span class="font-title font-black text-[17px] uppercase tracking-tight">IPL Auction</span>
           </button>
         </div>
@@ -917,17 +1136,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent-gold pt-gutter-sm">Focus · Russia–Ukraine War</span>
             </div>
             <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
-              <div class="rounded-xl border border-white/10 bg-[#051026]/75 p-gutter-md">
+              <div class="glass-panel p-gutter-md">
                 <span class="material-symbols-outlined text-title-lg text-secondary mb-gutter-xs" aria-hidden="true">record_voice_over</span>
                 <h4 class="font-title font-extrabold text-[15px] text-white uppercase tracking-wide mb-gutter-xs">Formal Debate</h4>
                 <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Delegates open on the General Speakers' List and propose focused Moderated Caucuses on sub-topics.</p>
               </div>
-              <div class="rounded-xl border border-white/10 bg-[#051026]/75 p-gutter-md">
+              <div class="glass-panel p-gutter-md">
                 <span class="material-symbols-outlined text-title-lg text-secondary mb-gutter-xs" aria-hidden="true">handshake</span>
                 <h4 class="font-title font-extrabold text-[15px] text-white uppercase tracking-wide mb-gutter-xs">Bloc Negotiation</h4>
                 <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Online unmoderated caucuses enable working-paper drafting, diplomatic compromises, and alliance building.</p>
               </div>
-              <div class="rounded-xl border border-white/10 bg-[#051026]/75 p-gutter-md">
+              <div class="glass-panel p-gutter-md">
                 <span class="material-symbols-outlined text-title-lg text-secondary mb-gutter-xs" aria-hidden="true">description</span>
                 <h4 class="font-title font-extrabold text-[15px] text-white uppercase tracking-wide mb-gutter-xs">Draft Resolutions</h4>
                 <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Clauses are debated, amended, and voted upon to deliver actionable multilateral outcomes.</p>
@@ -946,17 +1165,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent-gold pt-gutter-sm">Focus · National Policy &amp; Accountability</span>
             </div>
             <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
-              <div class="rounded-xl border border-white/10 bg-[#051026]/75 p-gutter-md">
+              <div class="glass-panel p-gutter-md">
                 <span class="material-symbols-outlined text-title-lg text-accent-gold mb-gutter-xs" aria-hidden="true">campaign</span>
                 <h4 class="font-title font-extrabold text-[15px] text-white uppercase tracking-wide mb-gutter-xs">Zero &amp; Question Hour</h4>
                 <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Members raise pointed questions and counter-arguments holding ministers and policy stances accountable.</p>
               </div>
-              <div class="rounded-xl border border-white/10 bg-[#051026]/75 p-gutter-md">
+              <div class="glass-panel p-gutter-md">
                 <span class="material-symbols-outlined text-title-lg text-accent-gold mb-gutter-xs" aria-hidden="true">balance</span>
                 <h4 class="font-title font-extrabold text-[15px] text-white uppercase tracking-wide mb-gutter-xs">Party Line &amp; Cross-Debate</h4>
                 <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Balances coalition strategy with regional priorities and citizen welfare metrics across parliamentary motions.</p>
               </div>
-              <div class="rounded-xl border border-white/10 bg-[#051026]/75 p-gutter-md">
+              <div class="glass-panel p-gutter-md">
                 <span class="material-symbols-outlined text-title-lg text-accent-gold mb-gutter-xs" aria-hidden="true">gavel</span>
                 <h4 class="font-title font-extrabold text-[15px] text-white uppercase tracking-wide mb-gutter-xs">Communiques &amp; Bills</h4>
                 <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Drafts concrete legislative proposals and policy recommendations shaped through Speaker-moderated debate.</p>
@@ -975,17 +1194,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-primary pt-gutter-sm">Focus · Project Doomsday</span>
             </div>
             <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
-              <div class="rounded-xl border border-white/10 bg-[#051026]/75 p-gutter-md">
+              <div class="glass-panel p-gutter-md">
                 <span class="material-symbols-outlined text-title-lg text-primary mb-gutter-xs" aria-hidden="true">bolt</span>
                 <h4 class="font-title font-extrabold text-[15px] text-white uppercase tracking-wide mb-gutter-xs">Live Crisis Updates</h4>
                 <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Sudden developments interrupt debate, testing adaptability, quick thinking, and lore command under pressure.</p>
               </div>
-              <div class="rounded-xl border border-white/10 bg-[#051026]/75 p-gutter-md">
+              <div class="glass-panel p-gutter-md">
                 <span class="material-symbols-outlined text-title-lg text-primary mb-gutter-xs" aria-hidden="true">mail_lock</span>
                 <h4 class="font-title font-extrabold text-[15px] text-white uppercase tracking-wide mb-gutter-xs">Covert &amp; Joint Directives</h4>
                 <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Characters issue strategic crisis notes and form secret alliances that directly alter committee events.</p>
               </div>
-              <div class="rounded-xl border border-white/10 bg-[#051026]/75 p-gutter-md">
+              <div class="glass-panel p-gutter-md">
                 <span class="material-symbols-outlined text-title-lg text-primary mb-gutter-xs" aria-hidden="true">shield</span>
                 <h4 class="font-title font-extrabold text-[15px] text-white uppercase tracking-wide mb-gutter-xs">Decisive Containment</h4>
                 <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Debate merges tactical resource allocation with persuasive crisis speeches to stabilize converging timelines.</p>
@@ -1004,17 +1223,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-secondary pt-gutter-sm">Focus · IPL Bidding and Auction</span>
             </div>
             <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
-              <div class="rounded-xl border border-white/10 bg-[#051026]/75 p-gutter-md">
+              <div class="glass-panel p-gutter-md">
                 <span class="material-symbols-outlined text-title-lg text-[#F0723A] mb-gutter-xs" aria-hidden="true">account_balance_wallet</span>
                 <h4 class="font-title font-extrabold text-[15px] text-white uppercase tracking-wide mb-gutter-xs">Purse Discipline</h4>
                 <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Manage cap space across marquee sets, domestic talent, overseas limits, and backup depth.</p>
               </div>
-              <div class="rounded-xl border border-white/10 bg-[#051026]/75 p-gutter-md">
+              <div class="glass-panel p-gutter-md">
                 <span class="material-symbols-outlined text-title-lg text-[#F0723A] mb-gutter-xs" aria-hidden="true">trending_up</span>
                 <h4 class="font-title font-extrabold text-[15px] text-white uppercase tracking-wide mb-gutter-xs">Live Bidding Strategy</h4>
                 <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Spot inflated rivalries, conserve capital for late rounds, and execute strategic RTM/tie-breaker calls.</p>
               </div>
-              <div class="rounded-xl border border-white/10 bg-[#051026]/75 p-gutter-md">
+              <div class="glass-panel p-gutter-md">
                 <span class="material-symbols-outlined text-title-lg text-[#F0723A] mb-gutter-xs" aria-hidden="true">groups</span>
                 <h4 class="font-title font-extrabold text-[15px] text-white uppercase tracking-wide mb-gutter-xs">Playing XI Pitch</h4>
                 <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Defend your final roster's batting depth, bowling variations, and match balance before the auctioneer panel.</p>
@@ -1031,12 +1250,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- SECTION 05 — The Experience -->
-    <section id="experience" class="bg-surface-container-low/46 backdrop-blur-[1px] border-b border-outline">
+    <section id="experience" class="bg-surface-container-low/38 backdrop-blur-sm border-b border-white/10">
       <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end mb-gutter-xl">
           <div class="lg:col-span-7" data-reveal="left">
-            <span class="eyebrow-pill mb-gutter-sm">05 · In The Chamber</span>
+            <span class="eyebrow-pill mb-gutter-sm">05 · In The Committee</span>
             <h2 class="leading-[1.0] uppercase text-balance mt-gutter-xs">
               <span class="block font-title font-black text-[30px] sm:text-[38px] lg:text-[42px] tracking-[-0.025em] text-chrome">More Than A Conference.</span>
               <span class="block font-headline text-[46px] sm:text-[56px] lg:text-[66px] tracking-[0.02em] text-gradient-blue mt-1">A Perspective.</span>
@@ -1052,16 +1271,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Staggered Editorial Grid + Photography -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
 
-          <div class="lg:col-span-4 flex flex-col gap-gutter-lg" data-reveal="left" data-delay="80">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-lg scroll-float" data-float="0.16" data-reveal="left" data-delay="80">
             <div class="glass-panel p-gutter-sm overflow-hidden">
               <div class="overflow-hidden rounded-lg">
-                <img src="images/experience_podium.jpg" alt="Young delegate delivering a speech at a podium" class="w-full aspect-[3/4] object-cover">
+                <img src="images/experience_podium.jpg" alt="Young delegate delivering a speech at a podium" data-img-parallax="0.11" class="scroll-img-parallax w-full aspect-[3/4] object-cover">
               </div>
               <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent-gold px-gutter-sm pt-gutter-sm pb-gutter-xs">Finding Your Voice On The Floor</p>
             </div>
           </div>
 
-          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg scroll-float" data-float="-0.12">
             <!-- COMPONENT: card-elevated -->
             <article data-reveal="up" data-delay="80" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-panel group p-gutter-lg flex flex-col gap-gutter-sm transition-all duration-state-change">
               <header class="flex items-baseline justify-between border-b border-white/10 pb-gutter-sm">
@@ -1114,7 +1333,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </p>
               </div>
               <div class="md:col-span-5 overflow-hidden rounded-lg border border-white/15">
-                <img src="images/experience_desk_notes.jpg" alt="Delegate desk with handwritten notes and policy briefs" class="w-full aspect-[4/3] object-cover">
+                <img src="images/experience_desk_notes.jpg" alt="Delegate desk with handwritten notes and policy briefs" data-img-parallax="0.10" class="scroll-img-parallax w-full aspect-[4/3] object-cover">
               </div>
             </article>
           </div>
@@ -1124,11 +1343,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- SECTION 06 — Why Horizon MUN? -->
-    <section id="why-horizon" class="bg-surface/45 backdrop-blur-[1px] border-b border-outline">
+    <section id="why-horizon" class="bg-surface/38 backdrop-blur-sm border-b border-white/10">
       <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 
-          <div class="lg:col-span-6 flex flex-col gap-gutter-xl">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-xl scroll-float" data-float="0.14">
             <div data-reveal="left">
               <span class="eyebrow-pill mb-gutter-sm">05 · Format Highlights</span>
               <h2 class="leading-[1.0] uppercase mt-gutter-xs">
@@ -1137,35 +1356,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </h2>
             </div>
 
-            <div class="divide-y divide-white/10 border-y border-white/10">
-              <div class="py-gutter-lg grid grid-cols-12 gap-gutter-md items-center group" data-reveal="up" data-delay="60">
+            <div class="grid grid-cols-1 gap-gutter-md">
+              <div class="glass-panel p-gutter-lg grid grid-cols-12 gap-gutter-md items-center group" data-reveal="up" data-delay="60">
                 <span class="col-span-3 font-headline text-[50px] sm:text-[58px] leading-none text-outline-num tabular-nums">01</span>
                 <div class="col-span-9">
                   <h3 class="font-title font-extrabold text-[20px] uppercase tracking-[-0.01em] text-white mb-1">3 January 2027</h3>
                   <p class="font-body text-[14.5px] leading-[1.65] text-[#B9CAE6]">A focused, single-day conference schedule designed for intense debate without multi-day fatigue.</p>
                 </div>
               </div>
-              <div class="py-gutter-lg grid grid-cols-12 gap-gutter-md items-center group" data-reveal="up" data-delay="140">
+              <div class="glass-panel p-gutter-lg grid grid-cols-12 gap-gutter-md items-center group" data-reveal="up" data-delay="140">
                 <span class="col-span-3 font-headline text-[50px] sm:text-[58px] leading-none text-outline-num tabular-nums">02</span>
                 <div class="col-span-9">
                   <h3 class="font-title font-extrabold text-[20px] uppercase tracking-[-0.01em] text-white mb-1">100% Online</h3>
                   <p class="font-body text-[14.5px] leading-[1.65] text-[#B9CAE6]">Join from anywhere with zero travel overhead, keeping participation accessible across regions.</p>
                 </div>
               </div>
-              <div class="py-gutter-lg grid grid-cols-12 gap-gutter-md items-center group" data-reveal="up" data-delay="220">
+              <div class="glass-panel p-gutter-lg grid grid-cols-12 gap-gutter-md items-center group" data-reveal="up" data-delay="220">
                 <span class="col-span-3 font-headline text-[50px] sm:text-[58px] leading-none text-outline-num tabular-nums">03</span>
                 <div class="col-span-9">
-                  <h3 class="font-title font-extrabold text-[20px] uppercase tracking-[-0.01em] text-white mb-1">4 Distinct Chambers</h3>
+                  <h3 class="font-title font-extrabold text-[20px] uppercase tracking-[-0.01em] text-white mb-1">4 Distinct Committees</h3>
                   <p class="font-body text-[14.5px] leading-[1.65] text-[#B9CAE6]">Choose between international security, Indian parliament, continuous crisis, or sports auction strategy.</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="lg:col-span-6 relative" data-reveal="scale" data-delay="120">
+          <div class="lg:col-span-6 relative scroll-float" data-float="-0.14" data-reveal="scale" data-delay="120">
             <div class="glass-panel p-gutter-md overflow-hidden">
               <div class="overflow-hidden rounded-lg">
-                <img src="images/why_horizon_handshake.jpg" alt="Two young delegates smiling and shaking hands after debate" class="w-full aspect-[4/3] object-cover">
+                <img src="images/why_horizon_handshake.jpg" alt="Two young delegates smiling and shaking hands after debate" data-img-parallax="0.12" class="scroll-img-parallax w-full aspect-[4/3] object-cover">
               </div>
               <div class="pt-gutter-md px-gutter-xs flex items-center justify-between">
                 <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent-gold">Respect Across The Aisle</span>
@@ -1179,7 +1398,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- SECTION 06B — Summit Roadmap & Online Conference Flow -->
-    <section id="roadmap" class="bg-surface-container-low/44 backdrop-blur-[1px] border-b border-outline">
+    <section id="roadmap" class="bg-surface-container-low/38 backdrop-blur-sm border-b border-white/10">
       <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg flex flex-col gap-section-sm">
 
         <!-- Part A: 4-Step Delegate Pathway -->
@@ -1208,7 +1427,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <h3 class="font-title font-black text-[18px] uppercase tracking-[-0.01em] text-white mb-gutter-xs">Submit Form</h3>
                 <p class="font-body text-[14.5px] leading-[1.65] text-[#B9CAE6]">
-                  Apply online via the official Google Registration Form with your contact info and preferred chamber.
+                  Apply online via the official Google Registration Form with your contact info and preferred committee.
                 </p>
               </div>
               <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-secondary hover:text-white inline-flex items-center gap-gutter-xs">
@@ -1243,7 +1462,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </p>
               </div>
               <a href="#protocols" class="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-secondary hover:text-white inline-flex items-center gap-gutter-xs">
-                <span>Chamber Guide</span>
+                <span>Committee Guide</span>
                 <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_upward</span>
               </a>
             </article>
@@ -1268,7 +1487,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div id="prep-checklist" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch border-t border-white/10 pt-section-sm">
 
           <!-- Left: Single-Day Flow Architecture -->
-          <div class="glass-panel lg:col-span-6 p-gutter-xl flex flex-col justify-between gap-gutter-lg" data-reveal="left">
+          <div class="glass-panel lg:col-span-6 p-gutter-xl flex flex-col justify-between gap-gutter-lg scroll-float" data-float="0.12" data-reveal="left">
             <div>
               <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-secondary block mb-1.5">3 January 2027 · Conference Flow</span>
               <h3 class="font-title font-black text-[28px] sm:text-[34px] leading-none tracking-[-0.02em] uppercase text-chrome mb-gutter-sm">Single-Day Schedule Arc</h3>
@@ -1281,7 +1500,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="rounded-full font-mono text-[10px] font-bold uppercase tracking-widest text-secondary bg-secondary/15 border border-secondary/35 px-3 py-1 shrink-0">Phase 01</span>
                   <div>
                     <h4 class="font-title font-extrabold text-[15px] text-white">Opening Address &amp; Roll-Call</h4>
-                    <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Delegate check-in, Secretariat welcome, and chamber procedural briefing.</p>
+                    <p class="font-body text-[14px] leading-[1.6] text-[#B9CAE6]">Delegate check-in, Secretariat welcome, and committee procedural briefing.</p>
                   </div>
                 </div>
                 <div class="py-gutter-md flex items-start gap-gutter-md">
@@ -1385,185 +1604,128 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- SECTION 06B — Official Admissions, Delegation Tracks & Summit Calendar -->
-    <section id="admissions" class="bg-surface/42 backdrop-blur-[1px] border-b border-outline">
+    <!-- SECTION 08 — Official Admissions & Delegation Portals -->
+    <section id="registration" class="bg-surface/40 backdrop-blur-sm border-b border-white/10">
       <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
-        <div class="max-w-3xl mb-12" data-reveal="up">
-          <div class="eyebrow-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full mb-5">
-            <span class="w-2 h-2 rounded-full bg-[#5e9bff] animate-pulse"></span>
-            <span class="font-mono text-[11px] font-semibold tracking-[0.22em] uppercase text-[#93c5fd]">OFFICIAL ADMISSIONS · REGISTRATION &amp; CALENDAR</span>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-xl" data-reveal="up">
+          <div>
+            <span class="eyebrow-pill mb-gutter-sm">08 · Official Admissions</span>
+            <h2 class="leading-[0.98] uppercase text-balance mt-gutter-xs">
+              <span class="block font-title font-black text-[30px] sm:text-[38px] lg:text-[44px] tracking-[-0.025em] text-chrome">Delegate &amp; Delegation</span>
+              <span class="block font-headline text-[46px] sm:text-[58px] lg:text-[70px] tracking-[0.02em] text-gradient-blue mt-1">Admissions</span>
+            </h2>
           </div>
-          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-wide leading-[0.98] text-chrome mb-4">
-            ADMISSIONS &amp; <span class="text-gradient-blue">SUMMIT CALENDAR</span>
-          </h2>
-          <p class="font-sans text-sm sm:text-base text-slate-300/90 leading-relaxed">
-            Submit your seat request directly through the verified Horizon MUN 2K27 form, share the official link with classmates or faculty advisors, and track the four key milestones leading to <span class="text-white font-semibold">3 January 2027</span>.
+          <p class="font-body text-[15.5px] leading-[1.7] text-[#B9CAE6] max-w-md">
+            Choose your entry pathway below. Portfolio preferences across UNSC, Lok Sabha, MCUCC, and IPL Auction are processed directly via the official admissions form.
           </p>
         </div>
 
-        <!-- Verified Form Link Bar with One-Click Copy Button -->
-        <div class="glass-panel rounded-2xl p-6 sm:p-8 mb-10 border border-[#5e9bff]/30" data-admissions-card>
-          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div>
-              <span class="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-[#93c5fd] block mb-2">DIRECT GOOGLE FORM PORTAL · 100% ONLINE EDITION</span>
-              <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-wide text-white mb-2">Official 2K27 Registration Portal</h3>
-              <p class="font-sans text-sm text-slate-300 max-w-2xl">
-                Copy the official registration link for peers and school MUN societies, or launch the portal directly to select your committee preference across UNSC, Lok Sabha, MCUCC, or IPL Auction.
-              </p>
-            </div>
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-              <div class="flex items-center gap-2 px-4 py-3 rounded-xl bg-[#030816]/85 border border-[#5e9bff]/30 font-mono text-xs sm:text-sm text-[#bfdbfe] select-all">
-                <span>https://forms.gle/XjzGb98BKzq7e3GW8</span>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Tier 1: Individual Delegate -->
+          <article class="glass-panel p-gutter-xl flex flex-col justify-between gap-gutter-lg scroll-float" data-float="0.14" data-reveal="up" data-delay="60">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">Pathway 01 · Individual</span>
+                <span class="px-3 py-1 rounded-full bg-primary/20 border border-primary/40 font-mono text-[10px] uppercase tracking-[0.16em] text-white">Open Now</span>
               </div>
-              <button type="button" id="copy-reg-link" data-copy-url="https://forms.gle/XjzGb98BKzq7e3GW8" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#5e9bff]/45 bg-[#0c1a3a] hover:bg-[#152958] font-mono text-xs font-bold uppercase tracking-wider text-white transition cursor-pointer">
-                Copy Link
-              </button>
-              <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#e84a38] hover:bg-[#d63e2d] font-mono text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-[#e84a38]/25 transition">
-                Open Registration Form
-              </a>
-            </div>
-          </div>
-          <p id="copy-reg-status" class="font-mono text-[11px] tracking-wider uppercase text-emerald-300 mt-3 min-h-[1rem]" aria-live="polite"></p>
-        </div>
-
-        <!-- Two Admission Tracks: Individual Delegate vs School / University Delegation -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-14">
-          <article class="glass-panel rounded-2xl p-7 sm:p-9 border border-[#5e9bff]/25 flex flex-col justify-between relative overflow-hidden" data-admissions-card>
-            <div>
-              <div class="flex items-center justify-between gap-4 mb-6">
-                <span class="px-3.5 py-1 rounded-full border border-[#5e9bff]/40 bg-[#0b1836]/80 font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[#93c5fd]">INDIVIDUAL DELEGATE</span>
-                <span class="text-outline-num font-display text-4xl leading-none select-none">01</span>
-              </div>
-              <h3 class="font-display text-3xl uppercase tracking-wide text-chrome mb-3">Individual Registration</h3>
-              <p class="font-sans text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                Open to high school and university students registering independently to compete in live online debate across any of our four specialized chambers.
+              <h3 class="font-title font-black uppercase text-[24px] tracking-[-0.02em] text-white leading-tight">Delegate Registration</h3>
+              <p class="font-body text-[14.5px] leading-[1.68] text-[#B9CAE6]">
+                Full online access for a solo delegate across any one of our four simulated committees on 3 January 2027.
               </p>
-              <ul class="space-y-3 font-sans text-sm text-slate-200 mb-8">
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#5e9bff] mt-2 shrink-0"></span>
-                  <span>Direct preference selection across UNSC, Lok Sabha, MCUCC &amp; IPL Auction</span>
+              <ul class="flex flex-col gap-2.5 pt-gutter-sm border-t border-white/10 font-body text-[13.5px] text-[#DCEBFF]">
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span>Portfolio allocation across UNSC, Lok Sabha, MCUCC, or IPL Auction</span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#5e9bff] mt-2 shrink-0"></span>
-                  <span>100% online live moderation with structured Executive Board feedback</span>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span>Official Background Guides &amp; Rules of Procedure briefing</span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#5e9bff] mt-2 shrink-0"></span>
-                  <span>Rolling portfolio allotments and digital delegate credentials</span>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span>Direct session feedback &amp; joining instructions via Secretariat</span>
                 </li>
               </ul>
             </div>
-            <div class="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-              <span class="font-mono text-xs uppercase tracking-widest text-slate-400">Standard Solo Entry</span>
-              <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#5e9bff] hover:bg-[#3b82f6] font-mono text-xs font-bold uppercase tracking-wider text-[#030816] transition">
-                Apply as Delegate
-              </a>
-            </div>
+            <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="magnetic-btn w-full inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary px-6 py-3.5 rounded-full font-title font-bold text-[12px] uppercase tracking-[0.16em] shadow-[0_0_24px_rgba(232,74,56,0.34)] hover:bg-[#f15a48] transition-all">
+              <span>Apply As Delegate</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
+            </a>
           </article>
 
-          <article class="glass-panel rounded-2xl p-7 sm:p-9 border border-[#e84a38]/30 flex flex-col justify-between relative overflow-hidden" data-admissions-card>
-            <div>
-              <div class="flex items-center justify-between gap-4 mb-6">
-                <span class="px-3.5 py-1 rounded-full border border-[#e84a38]/45 bg-[#2a0f14]/75 font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[#fca5a5]">INSTITUTIONAL BLOC</span>
-                <span class="text-outline-num font-display text-4xl leading-none select-none">02</span>
+          <!-- Tier 2: Institutional Delegation -->
+          <article class="glass-panel p-gutter-xl flex flex-col justify-between gap-gutter-lg border-secondary/35 scroll-float" data-float="-0.16" data-reveal="up" data-delay="140">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#38BDF8]">Pathway 02 · Cohort</span>
+                <span class="px-3 py-1 rounded-full bg-secondary/15 border border-secondary/40 font-mono text-[10px] uppercase tracking-[0.16em] text-secondary">Bloc Allocation</span>
               </div>
-              <h3 class="font-display text-3xl uppercase tracking-wide text-chrome mb-3">School / University Delegation</h3>
-              <p class="font-sans text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                Designed for schools, colleges, and student MUN societies sending coordinated teams under a Faculty Advisor or Head Delegate.
+              <h3 class="font-title font-black uppercase text-[24px] tracking-[-0.02em] text-white leading-tight">School &amp; University Delegation</h3>
+              <p class="font-body text-[14.5px] leading-[1.68] text-[#B9CAE6]">
+                Designed for high-school clubs, colleges, and societies entering coordinated multi-delegate rosters across committees.
               </p>
-              <ul class="space-y-3 font-sans text-sm text-slate-200 mb-8">
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#e84a38] mt-2 shrink-0"></span>
-                  <span>Coordinated chamber placement for multi-delegate institutional teams</span>
+              <ul class="flex flex-col gap-2.5 pt-gutter-sm border-t border-white/10 font-body text-[13.5px] text-[#DCEBFF]">
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span>Balanced matrix assignments across multiple online committees</span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#e84a38] mt-2 shrink-0"></span>
-                  <span>Unified communication via Faculty Advisor or Head Delegate contact</span>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span>Head Delegate &amp; Faculty Advisor onboarding coordination</span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#e84a38] mt-2 shrink-0"></span>
-                  <span>Eligible for Best Delegation evaluation across combined chamber scores</span>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span>Unified registration flow via the official admissions portal</span>
                 </li>
               </ul>
             </div>
-            <div class="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-              <span class="font-mono text-xs uppercase tracking-widest text-slate-400">Coordinated Team Track</span>
-              <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#e84a38] hover:bg-[#d63e2d] font-mono text-xs font-bold uppercase tracking-wider text-white transition">
-                Register Delegation
+            <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="magnetic-btn w-full inline-flex items-center justify-center gap-gutter-xs bg-gradient-to-b from-[#FFFFFF] to-[#DCEBFF] text-[#041129] px-6 py-3.5 rounded-full font-title font-extrabold text-[12px] uppercase tracking-[0.16em] shadow-[0_0_26px_rgba(147,197,253,0.45)] hover:scale-[1.02] transition-all">
+              <span>Register Delegation</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
+            </a>
+          </article>
+
+          <!-- Tier 3: Executive Board & Academic Leadership -->
+          <article class="glass-panel p-gutter-xl flex flex-col justify-between gap-gutter-lg scroll-float" data-float="0.14" data-reveal="up" data-delay="220">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#F59E0B]">Pathway 03 · Academic</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 font-mono text-[10px] uppercase tracking-[0.16em] text-[#DCEBFF]">Dais Inquiry</span>
+              </div>
+              <h3 class="font-title font-black uppercase text-[24px] tracking-[-0.02em] text-white leading-tight">Dais &amp; Rapporteur Desk</h3>
+              <p class="font-body text-[14.5px] leading-[1.68] text-[#B9CAE6]">
+                Committed to constructive debate where kindness prevails alongside conviction — led by founder Ayaan Chawla's 25+ MUN benchmark.
+              </p>
+              <ul class="flex flex-col gap-2.5 pt-gutter-sm border-t border-white/10 font-body text-[13.5px] text-[#DCEBFF]">
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[#F59E0B] text-[18px] mt-0.5" aria-hidden="true">stars</span>
+                  <span>Structured moderation across procedural &amp; crisis committees</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[#F59E0B] text-[18px] mt-0.5" aria-hidden="true">stars</span>
+                  <span>Fair allocation &amp; transparent evaluation standards</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[#F59E0B] text-[18px] mt-0.5" aria-hidden="true">stars</span>
+                  <span>Mentorship-driven feedback for both newcomers and veterans</span>
+                </li>
+              </ul>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <a href="#notes" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full border border-white/20 bg-[#081A3D]/65 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#DCEBFF] hover:border-secondary hover:text-white transition-all">
+                <span>Founder's Note</span>
+              </a>
+              <a href="#committees" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full border border-white/20 bg-[#081A3D]/65 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#DCEBFF] hover:border-secondary hover:text-white transition-all">
+                <span>Committees</span>
               </a>
             </div>
           </article>
-        </div>
-
-        <!-- Summit Calendar: Key Milestones Leading to 3 January 2027 -->
-        <div>
-          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6" data-reveal="up">
-            <div>
-              <span class="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-[#93c5fd] block mb-1.5">SUMMIT CALENDAR</span>
-              <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-wide text-white">Key Milestones Leading to 3 January 2027</h3>
-            </div>
-            <span class="font-mono text-xs uppercase tracking-widest text-slate-400">4 Verified Cycle Phases</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="glass-panel rounded-2xl p-6 border border-emerald-400/35" data-admissions-card>
-              <div class="flex items-center justify-between mb-4">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-emerald-300">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>ACTIVE NOW
-                </span>
-                <span class="font-mono text-xs text-slate-400">M01</span>
-              </div>
-              <h4 class="font-display text-xl uppercase tracking-wide text-white mb-2">Registrations Open</h4>
-              <p class="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Delegate and institutional forms are live via the official Horizon MUN 2K27 portal.
-              </p>
-            </div>
-
-            <div class="glass-panel rounded-2xl p-6 border border-[#5e9bff]/25" data-admissions-card>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded-full bg-[#5e9bff]/15 border border-[#5e9bff]/30 font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-[#93c5fd]">
-                  ROLLING PHASE
-                </span>
-                <span class="font-mono text-xs text-slate-400">M02</span>
-              </div>
-              <h4 class="font-display text-xl uppercase tracking-wide text-white mb-2">Portfolio Allocations</h4>
-              <p class="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Committee seats and country, character, or franchise portfolios confirmed via email.
-              </p>
-            </div>
-
-            <div class="glass-panel rounded-2xl p-6 border border-[#5e9bff]/25" data-admissions-card>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded-full bg-[#5e9bff]/15 border border-[#5e9bff]/30 font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-[#93c5fd]">
-                  PRE-SUMMIT
-                </span>
-                <span class="font-mono text-xs text-slate-400">M03</span>
-              </div>
-              <h4 class="font-display text-xl uppercase tracking-wide text-white mb-2">Guides &amp; Briefings</h4>
-              <p class="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Study guides, Rules of Procedure packs, and online session links distributed to delegates.
-              </p>
-            </div>
-
-            <div class="glass-panel rounded-2xl p-6 border border-[#e84a38]/35" data-admissions-card>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded-full bg-[#e84a38]/15 border border-[#e84a38]/40 font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-[#fca5a5]">
-                  03 JAN 2027
-                </span>
-                <span class="font-mono text-xs text-slate-400">M04</span>
-              </div>
-              <h4 class="font-display text-xl uppercase tracking-wide text-white mb-2">Conference Day</h4>
-              <p class="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Opening ceremony at 09:00 AM IST, live committee debate, crisis updates, and awards.
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 07 — FAQ (11 Questions + Still Have Questions) -->
-    <section id="faq" class="bg-surface-container-low/48 backdrop-blur-[1px] border-b border-outline">
+    <!-- SECTION 09 — FAQ (11 Questions + Still Have Questions) -->
+    <section id="faq" class="bg-surface-container-low/38 backdrop-blur-sm border-b border-white/10">
       <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
@@ -1722,33 +1884,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- SECTION 08 — Final Registration CTA -->
+    <!-- SECTION 10 — Final Registration CTA -->
     <section id="register-cta" class="bg-surface/28 relative overflow-hidden">
-      <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg text-center flex flex-col items-center gap-gutter-lg relative z-10">
-        <span class="eyebrow-pill" data-reveal="up" data-delay="0">
-          3 January 2027 · Online
-        </span>
+      <div class="max-w-6xl mx-auto px-gutter-xl py-section-lg relative z-10">
+        <div class="glass-panel p-gutter-xl sm:p-gutter-2xl text-center flex flex-col items-center gap-gutter-lg">
+          <span class="eyebrow-pill" data-reveal="up" data-delay="0">
+            3 January 2027 · Online
+          </span>
 
-        <h2 class="leading-[0.94] uppercase max-w-4xl text-balance drop-shadow-[0_10px_34px_rgba(4,12,30,0.95)]" data-reveal="blur" data-delay="80">
-          <span class="block font-title font-black text-[34px] sm:text-[48px] lg:text-[58px] tracking-[-0.025em] text-chrome">Your Voice Belongs</span>
-          <span class="block font-headline text-[54px] sm:text-[78px] lg:text-[96px] tracking-[0.025em] text-gradient-blue mt-1">At The Table.</span>
-        </h2>
+          <h2 class="leading-[0.94] uppercase max-w-4xl text-balance drop-shadow-[0_10px_34px_rgba(4,12,30,0.95)]" data-reveal="blur" data-delay="80">
+            <span class="block font-title font-black text-[34px] sm:text-[48px] lg:text-[58px] tracking-[-0.025em] text-chrome">Your Voice Belongs</span>
+            <span class="block font-headline text-[54px] sm:text-[78px] lg:text-[96px] tracking-[0.025em] text-gradient-blue mt-1">At The Table.</span>
+          </h2>
 
-        <p class="font-body text-[17px] leading-[1.7] text-[#DCEBFF] max-w-xl text-pretty" data-reveal="up" data-delay="140">
-          Be part of the conversation. Shape perspectives. Challenge ideas.
-        </p>
+          <p class="font-body text-[17px] leading-[1.7] text-[#DCEBFF] max-w-xl text-pretty" data-reveal="up" data-delay="140">
+            Be part of the conversation. Shape perspectives. Challenge ideas.
+          </p>
 
-        <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" data-reveal="scale" data-delay="200" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="magnetic-btn group inline-flex items-center gap-gutter-sm px-10 py-4 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#DCEBFF] text-[#041129] font-title font-extrabold text-[13px] uppercase tracking-[0.18em] shadow-[0_0_38px_rgba(147,197,253,0.6)] hover:scale-105 hover:shadow-[0_0_54px_rgba(147,197,253,0.92)] transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8]">
-          <span data-design-text-token="label-lg">Register Now</span>
-          <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">north_east</span>
-        </a>
+          <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" data-reveal="scale" data-delay="200" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="magnetic-btn group inline-flex items-center gap-gutter-sm px-10 py-4 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#DCEBFF] text-[#041129] font-title font-extrabold text-[13px] uppercase tracking-[0.18em] shadow-[0_0_38px_rgba(147,197,253,0.6)] hover:scale-105 hover:shadow-[0_0_54px_rgba(147,197,253,0.92)] transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8]">
+            <span data-design-text-token="label-lg">Register Now</span>
+            <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">north_east</span>
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
   <!-- Editorial Footer -->
-  <footer class="relative z-10 bg-[#040A17]/92 backdrop-blur-md text-on-surface border-t border-white/10">
+  <footer class="relative z-10 bg-[#040A17]/82 backdrop-blur-xl text-on-surface border-t border-white/15">
     <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
       <div class="flex flex-col gap-1">
         <span class="font-headline tracking-[0.04em] uppercase text-[26px] text-chrome">THE HORIZON <span class="text-gradient-blue">MUN 2K27</span></span>
@@ -1756,12 +1920,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="#countdown" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Calendar</a>
         <a href="#about" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">About</a>
         <a href="#notes" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Notes</a>
         <a href="#committees" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Committees</a>
         <a href="#protocols" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Protocols</a>
         <a href="#experience" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Experience</a>
         <a href="#roadmap" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Roadmap</a>
+        <a href="#registration" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Admissions</a>
         <a href="#faq" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">FAQ</a>
         <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm uppercase tracking-wider text-primary hover:underline">Register</a>
       </nav>
@@ -1807,14 +1973,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           title: 'UNSC — United Nations Security Council',
           tag: '01 · Geopolitical · Provisional Agenda',
           img: 'images/committee_unsc.jpg',
-          alt: 'United Nations Security Council chamber',
+          alt: 'United Nations Security Council committee room',
           agenda: 'Agenda: Russia–Ukraine War; deliberations on the conflict and its implications for international peace and security.'
         },
         loksabha: {
           title: 'Lok Sabha',
           tag: '02 · Parliamentary · Provisional Agenda',
           img: 'images/committee_loksabha.jpg',
-          alt: 'Indian Parliamentary Lok Sabha chamber',
+          alt: 'Indian Parliamentary Lok Sabha committee hall',
           agenda: 'Agenda: Contemporary national issues, parliamentary accountability, and policies for inclusive development and the welfare of citizens.'
         },
         mcucc: {
@@ -1884,7 +2050,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      // Chamber procedural guide interactive tabs
+      // Committee procedural guide interactive tabs
       var protocolTabs = document.querySelectorAll('[data-protocol-tab]');
       var protocolPanels = document.querySelectorAll('[data-protocol-panel]');
       if (protocolTabs.length && protocolPanels.length) {
@@ -1909,6 +2075,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             protocolPanels.forEach(function (panel) {
               if (panel.getAttribute('data-protocol-panel') === targetId) {
                 panel.removeAttribute('hidden');
+                panel.querySelectorAll('.glass-panel').forEach(function (subCard, idx) {
+                  subCard.classList.remove('reveal-settled', 'is-visible');
+                  subCard.setAttribute('data-reveal', 'up');
+                  subCard.style.transitionDelay = (idx * 140) + 'ms';
+                  requestAnimationFrame(function () {
+                    requestAnimationFrame(function () {
+                      subCard.classList.add('is-visible');
+                      if (typeof setTimeout === 'function') {
+                        setTimeout(function () {
+                          subCard.classList.add('reveal-settled');
+                          subCard.style.transitionDelay = '0ms';
+                        }, 2600 + idx * 140);
+                      }
+                    });
+                  });
+                });
               } else {
                 panel.setAttribute('hidden', '');
               }
@@ -1959,119 +2141,113 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      // Live Conference Countdown (Target: 3 January 2027, 09:00:00 IST)
-      var cdDays = document.getElementById('cd-days');
-      var cdHours = document.getElementById('cd-hours');
-      var cdMins = document.getElementById('cd-mins');
-      var cdSecs = document.getElementById('cd-secs');
-      var cdStatus = document.getElementById('cd-status');
-      if (cdDays && cdHours && cdMins && cdSecs) {
-        var targetEpoch = new Date('2027-01-03T09:00:00+05:30').getTime();
-        var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
-        var renderCountdown = function () {
-          var diff = targetEpoch - Date.now();
-          if (diff <= 0) {
-            cdDays.textContent = '00';
-            cdHours.textContent = '00';
-            cdMins.textContent = '00';
-            cdSecs.textContent = '00';
-            if (cdStatus) {
-              cdStatus.textContent = 'THE GAVEL HAS DROPPED · HORIZON MUN 2K27 LIVE ONLINE';
-            }
-            return;
-          }
-          var totalSeconds = Math.floor(diff / 1000);
-          var days = Math.floor(totalSeconds / 86400);
-          var hours = Math.floor((totalSeconds % 86400) / 3600);
-          var mins = Math.floor((totalSeconds % 3600) / 60);
-          var secs = totalSeconds % 60;
-          cdDays.textContent = pad2(days);
-          cdHours.textContent = pad2(hours);
-          cdMins.textContent = pad2(mins);
-          cdSecs.textContent = pad2(secs);
-          if (cdStatus) {
-            cdStatus.textContent = 'OPENING IN: ' + days + 'd ' + pad2(hours) + 'h ' + pad2(mins) + 'm ' + pad2(secs) + 's · GAVEL DROPS 03 JAN 2027 · 100% ONLINE';
-          }
-        };
-        renderCountdown();
-        setInterval(renderCountdown, 1000);
-      }
-
-      // One-Click Copy Registration Link Button
-      var copyBtn = document.getElementById('copy-reg-link');
-      var copyStatus = document.getElementById('copy-reg-status');
-      if (copyBtn) {
-        var defaultCopyLabel = copyBtn.textContent.trim();
-        var copyResetTimer = null;
-        var markCopied = function () {
-          copyBtn.textContent = 'Link Copied!';
-          if (copyStatus) {
-            copyStatus.textContent = 'Copied to clipboard: https://forms.gle/XjzGb98BKzq7e3GW8';
-          }
-          if (copyResetTimer) { clearTimeout(copyResetTimer); }
-          copyResetTimer = setTimeout(function () {
-            copyBtn.textContent = defaultCopyLabel;
-          }, 2500);
-        };
-        copyBtn.addEventListener('click', function () {
-          var urlToCopy = copyBtn.getAttribute('data-copy-url') || 'https://forms.gle/XjzGb98BKzq7e3GW8';
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(urlToCopy).then(markCopied).catch(function () {
-              var tmp = document.createElement('textarea');
-              tmp.value = urlToCopy;
-              tmp.setAttribute('readonly', '');
-              tmp.style.position = 'fixed';
-              tmp.style.opacity = '0';
-              document.body.appendChild(tmp);
-              tmp.select();
-              try { document.execCommand('copy'); markCopied(); } catch (err) {
-                if (copyStatus) { copyStatus.textContent = 'Copy manually: ' + urlToCopy; }
-              }
-              document.body.removeChild(tmp);
-            });
-          } else {
-            var ta = document.createElement('textarea');
-            ta.value = urlToCopy;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); markCopied(); } catch (err) {
-              if (copyStatus) { copyStatus.textContent = 'Copy manually: ' + urlToCopy; }
-            }
-            document.body.removeChild(ta);
-          }
-        });
-      }
-
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Auto-stagger secondary section items (schedule phases, prep checklist, tabs, FAQ items, footer)
-      function autoTagReveals(selector, animType, stepMs, maxMs) {
+      // Live countdown timer to Summit Opening (3 Jan 2027 · 09:00 IST)
+      (function initCountdownTimer() {
+        var cdDays = document.getElementById('cd-days');
+        var cdHours = document.getElementById('cd-hours');
+        var cdMins = document.getElementById('cd-mins');
+        var cdSecs = document.getElementById('cd-secs');
+        if (!cdDays || !cdHours || !cdMins || !cdSecs) return;
+        var targetEpoch = new Date('2027-01-03T09:00:00+05:30').getTime();
+        function pad2(n) { return (n < 10 ? '0' : '') + n; }
+        function renderCountdown() {
+          var diff = Math.max(0, targetEpoch - Date.now());
+          var d = Math.floor(diff / 86400000);
+          var h = Math.floor((diff % 86400000) / 3600000);
+          var m = Math.floor((diff % 3600000) / 60000);
+          var s = Math.floor((diff % 60000) / 1000);
+          cdDays.textContent = String(d).padStart ? String(d).padStart(2, '0') : pad2(d);
+          cdHours.textContent = pad2(h);
+          cdMins.textContent = pad2(m);
+          cdSecs.textContent = pad2(s);
+        }
+        renderCountdown();
+        if (typeof setInterval === 'function') {
+          setInterval(renderCountdown, 1000);
+        }
+      })();
+
+      // Auto-stagger glassmorphism tiles & typography across EVERY non-hero section for longer cascading reveals
+      function autoTagReveals(selector, animType, stepMs, maxMs, baseDelayMs) {
+        var base = baseDelayMs || 0;
         document.querySelectorAll(selector).forEach(function (el, idx) {
+          if (el.closest && el.closest('#hero')) return;
           if (!el.hasAttribute('data-reveal')) {
             el.setAttribute('data-reveal', animType || 'up');
-            el.setAttribute('data-delay', String(Math.min(idx * (stepMs || 55), maxMs || 350)));
+            el.setAttribute('data-delay', String(Math.min(base + idx * (stepMs || 110), maxMs || 900)));
           }
         });
       }
-      autoTagReveals('#countdown [data-countdown-card]', 'scale', 70, 260);
-      autoTagReveals('#admissions [data-admissions-card]', 'up', 70, 320);
-      autoTagReveals('#faq details', 'up', 45, 360);
-      autoTagReveals('#roadmap .divide-y > div', 'left', 75, 240);
-      autoTagReveals('#prep-checklist [data-prep-item]', 'right', 55, 300);
-      autoTagReveals('#protocols .protocol-tab', 'scale', 70, 220);
-      autoTagReveals('footer.relative.z-10', 'up', 40, 80);
 
-      // Scroll-triggered staggered reveals, section border sweeps & continuous scroll parallax
+      // Per-section choreography across headlines, eyebrows, paragraphs & glass tiles
+      document.querySelectorAll('main > section:not(#hero)').forEach(function (sec) {
+        sec.querySelectorAll('.eyebrow-pill').forEach(function (pill) {
+          if (!pill.hasAttribute('data-reveal')) {
+            pill.setAttribute('data-reveal', 'left');
+            pill.setAttribute('data-delay', '0');
+          }
+        });
+        sec.querySelectorAll('h2').forEach(function (h2) {
+          var blockSpans = h2.querySelectorAll('span.block');
+          if (blockSpans.length >= 2) {
+            blockSpans.forEach(function (sp, sIdx) {
+              if (!sp.hasAttribute('data-reveal')) {
+                sp.setAttribute('data-reveal', sIdx % 2 === 0 ? 'left' : 'right');
+                sp.setAttribute('data-delay', String(120 + sIdx * 180));
+              }
+            });
+          } else if (!h2.hasAttribute('data-reveal')) {
+            h2.setAttribute('data-reveal', 'clip-rise');
+            h2.setAttribute('data-delay', '140');
+          }
+        });
+        var bodyIdx = 0;
+        sec.querySelectorAll('p.font-body, blockquote').forEach(function (txt) {
+          if (txt.closest('[data-protocol-panel][hidden]') || txt.closest('details')) return;
+          if (!txt.hasAttribute('data-reveal')) {
+            txt.setAttribute('data-reveal', 'up');
+            txt.setAttribute('data-delay', String(Math.min(220 + bodyIdx * 95, 760)));
+            bodyIdx++;
+          }
+        });
+        var tileIdx = 0;
+        sec.querySelectorAll('.glass-panel, .countdown-tile').forEach(function (tile) {
+          if (tile.closest('[data-protocol-panel][hidden]')) return;
+          if (!tile.hasAttribute('data-reveal')) {
+            var anims = ['scale', 'up', 'left', 'right'];
+            tile.setAttribute('data-reveal', anims[tileIdx % anims.length]);
+            tile.setAttribute('data-delay', String(Math.min(120 + tileIdx * 135, 860)));
+            tileIdx++;
+          }
+        });
+      });
+
+      autoTagReveals('#countdown .countdown-tile', 'scale', 150, 620, 80);
+      autoTagReveals('#countdown .glass-panel.p-gutter-md', 'right', 165, 720, 140);
+      autoTagReveals('#faq details', 'up', 80, 920, 120);
+      autoTagReveals('#roadmap .divide-y > div', 'left', 150, 680, 140);
+      autoTagReveals('#prep-checklist [data-prep-item]', 'right', 120, 660, 120);
+      autoTagReveals('#protocols .protocol-tab', 'scale', 120, 480, 80);
+      autoTagReveals('#registration li', 'left', 95, 560, 180);
+      autoTagReveals('footer.relative.z-10', 'up', 80, 160, 80);
+
+      // Scroll-triggered long staggered reveals, section border sweeps & continuous liquid scroll engine
       var revealTargets = document.querySelectorAll('.reveal-on-scroll, [data-reveal], .svg-draw-line');
       var animSections = document.querySelectorAll('main > section');
 
       function applyStaggerAndShow(el) {
-        var delay = el.getAttribute('data-delay');
+        if (el.classList.contains('is-visible')) return;
+        var delay = parseInt(el.getAttribute('data-delay') || '0', 10) || 0;
         if (delay) el.style.transitionDelay = delay + 'ms';
         el.classList.add('is-visible');
+        if (typeof setTimeout === 'function') {
+          setTimeout(function () {
+            el.classList.add('reveal-settled');
+            el.style.transitionDelay = '0ms';
+          }, delay + 2550);
+        }
       }
 
       if ('IntersectionObserver' in window && !reducedMotion) {
@@ -2081,7 +2257,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               applyStaggerAndShow(entry.target);
             }
           });
-        }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+        }, { threshold: 0.03, rootMargin: '0px 0px -14px 0px' });
         revealTargets.forEach(function (el) { observer.observe(el); });
 
         var secObserver = new IntersectionObserver(function (entries) {
@@ -2090,46 +2266,99 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               entry.target.classList.add('section-in-view');
             }
           });
-        }, { threshold: 0.08 });
+        }, { threshold: 0.05 });
         animSections.forEach(function (sec) { secObserver.observe(sec); });
       } else {
-        revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
+        revealTargets.forEach(function (el) {
+          el.classList.add('is-visible', 'reveal-settled');
+        });
         animSections.forEach(function (sec) { sec.classList.add('section-in-view'); });
       }
 
-      // Attach continuous subtle scroll parallax to editorial visuals & key columns across sections
+      // Attach continuous kinetic scroll float, horizontal text glide, border glow & photo zoom across all sections
       var scrollFloatTargets = [];
+      var seenFloatEls = [];
+      function pushFloat(el, rangeY, rangeX) {
+        if (!el || seenFloatEls.indexOf(el) !== -1) return;
+        seenFloatEls.push(el);
+        scrollFloatTargets.push({ el: el, rangeY: rangeY || 0, rangeX: rangeX || 0, curY: 0, curX: 0 });
+      }
+      document.querySelectorAll('.scroll-float[data-float]').forEach(function (el) {
+        var factor = parseFloat(el.getAttribute('data-float') || '0');
+        if (factor) pushFloat(el, factor * 240, 0);
+      });
       [
-        ['#about [data-reveal="scale"]', -18],
-        ['#notes article:first-child', -14],
-        ['#notes article:last-child', 14],
-        ['#committees .committee-card:nth-child(odd)', -12],
-        ['#committees .committee-card:nth-child(even)', 12],
-        ['#protocols', -8],
-        ['#experience img', -14],
-        ['#why-horizon img', -16],
-        ['#roadmap article', -10],
-        ['#prep-checklist', 10]
+        ['#countdown .countdown-tile:nth-child(odd)', -26, 0],
+        ['#countdown .countdown-tile:nth-child(even)', 26, 0],
+        ['#about .glass-panel', -26, 0],
+        ['#notes article:first-child', -36, 0],
+        ['#notes article:last-child', 36, 0],
+        ['#committees .committee-card:nth-child(odd)', -38, 0],
+        ['#committees .committee-card:nth-child(even)', 38, 0],
+        ['#protocols .glass-panel.p-gutter-xl', -24, 0],
+        ['#experience article:not(.sm\\:col-span-2):nth-child(odd)', -24, 0],
+        ['#experience article:not(.sm\\:col-span-2):nth-child(even)', 24, 0],
+        ['#experience article.sm\\:col-span-2', -16, 0],
+        ['#why-horizon .glass-panel', -24, 0],
+        ['#roadmap article:nth-child(odd)', -28, 0],
+        ['#roadmap article:nth-child(even)', 28, 0],
+        ['#prep-checklist', 24, 0],
+        ['#registration article:nth-child(2)', 30, 0],
+        ['#faq .glass-panel', 18, 0],
+        ['#register-cta .glass-panel', -28, 0]
       ].forEach(function (pair) {
         document.querySelectorAll(pair[0]).forEach(function (el) {
-          if (pair[1] !== 0) scrollFloatTargets.push({ el: el, range: pair[1] });
+          pushFloat(el, pair[1], pair[2]);
         });
       });
 
-      var heroInner = document.getElementById('hero-scroll-inner');
+      // Continuous opposing horizontal & depth scrub on section headlines and eyebrow badges
+      document.querySelectorAll('main > section:not(#hero)').forEach(function (sec) {
+        sec.querySelectorAll('.eyebrow-pill').forEach(function (pill) {
+          pushFloat(pill, -18, -14);
+        });
+        sec.querySelectorAll('h2 > span.block').forEach(function (sp, idx) {
+          pushFloat(sp, -10, idx % 2 === 0 ? -22 : 22);
+        });
+      });
 
-      // Active section rail highlighting + scroll progress bar + per-section scroll parallax
+      var scrollGlowPanels = document.querySelectorAll('.glass-panel, .countdown-tile');
+
+      var scrollImgTargets = [];
+      document.querySelectorAll('.scroll-img-parallax').forEach(function (img) {
+        var strength = parseFloat(img.getAttribute('data-img-parallax') || '0.12');
+        scrollImgTargets.push({ el: img, strength: strength, curPan: 0, curZoom: 1.05 });
+      });
+
+      var heroInner = document.getElementById('hero-scroll-inner');
+      var siteHeader = document.getElementById('site-header');
+      var navPillLinks = document.querySelectorAll('.nav-pill-link[data-nav]');
+      var navGroupMap = {
+        countdown: 'countdown',
+        about: 'about',
+        committees: 'committees',
+        protocols: 'committees',
+        registration: 'registration',
+        faq: 'faq'
+      };
       var progressBar = document.getElementById('scroll-progress-bar');
       var parallaxLayers = document.querySelectorAll('.parallax-layer');
       var railLinks = document.querySelectorAll('.rail-dot[data-rail]');
-      var sectionIds = ['hero', 'about', 'committees', 'protocols', 'experience', 'roadmap', 'faq'];
+      var sectionIds = ['hero', 'countdown', 'about', 'committees', 'protocols', 'experience', 'roadmap', 'registration', 'faq'];
       var sectionEls = sectionIds.map(function (id) { return document.getElementById(id); });
+
+      var lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      var smoothedScrollVel = 0;
+      var smoothHeroShift = 0;
 
       function updateRailAndProgress() {
         var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
         var vh = window.innerHeight || 900;
         var docHeight = document.documentElement.scrollHeight - vh;
         var progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+        if (siteHeader) {
+          siteHeader.classList.toggle('is-scrolled', scrollTop > 42);
+        }
         if (progressBar) {
           progressBar.style.width = (progress * 100) + '%';
         }
@@ -2139,6 +2368,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           for (var rt = 0; rt < revealTargets.length; rt++) {
             var rev = revealTargets[rt];
             if (!rev.classList.contains('is-visible')) {
+              if (rev.closest && rev.closest('[data-protocol-panel][hidden]')) continue;
               var rr = rev.getBoundingClientRect();
               if (rr.top < vh * 0.96) applyStaggerAndShow(rev);
             }
@@ -2152,25 +2382,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         }
 
-        if (!reducedMotion && heroInner) {
-          var heroShift = Math.min(scrollTop, vh) * -0.18;
-          heroInner.style.translate = '0px ' + heroShift.toFixed(1) + 'px';
-          heroInner.style.opacity = Math.max(0.18, 1 - scrollTop / (vh * 0.85)).toFixed(3);
-        }
-
-        if (!reducedMotion) {
-          for (var sf = 0; sf < scrollFloatTargets.length; sf++) {
-            var item = scrollFloatTargets[sf];
-            var ir = item.el.getBoundingClientRect();
-            if (ir.bottom > -80 && ir.top < vh + 80) {
-              var centerNorm = ((ir.top + ir.height * 0.5) / vh) - 0.5;
-              var clamped = Math.max(-1, Math.min(1, centerNorm));
-              item.el.style.translate = '0px ' + (clamped * item.range).toFixed(1) + 'px';
-            }
-          }
-        }
-
-        if (!reducedMotion && scrollTop < 1000) {
+        if (!reducedMotion && scrollTop < 1200) {
           parallaxLayers.forEach(function (el) {
             var speed = parseFloat(el.getAttribute('data-speed') || '0');
             el.style.transform = 'translate3d(0, ' + (scrollTop * speed) + 'px, 0)';
@@ -2204,13 +2416,91 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             }
           }
         });
+        var mappedNav = navGroupMap[activeId] || '';
+        navPillLinks.forEach(function (navLink) {
+          navLink.classList.toggle('is-active', navLink.getAttribute('data-nav') === mappedNav);
+        });
       }
+
+      // Smooth heavy-inertia rAF continuous scrub loop (~1.8s liquid coast after scroll stops)
+      function smoothScrollTick() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || 900;
+        var rawDelta = scrollTop - lastScrollY;
+        lastScrollY = scrollTop;
+        smoothedScrollVel += (Math.max(-90, Math.min(90, rawDelta)) - smoothedScrollVel) * 0.12;
+        if (Math.abs(smoothedScrollVel) < 0.02) smoothedScrollVel = 0;
+
+        if (!reducedMotion) {
+          if (heroInner) {
+            var targetHeroShift = Math.min(scrollTop, vh) * -0.26;
+            smoothHeroShift += (targetHeroShift - smoothHeroShift) * 0.075;
+            var heroFade = Math.max(0.12, 1 - scrollTop / (vh * 0.88));
+            heroInner.style.translate = '0px ' + smoothHeroShift.toFixed(1) + 'px';
+            heroInner.style.opacity = heroFade.toFixed(3);
+          }
+
+          var vwScroll = window.innerWidth || 1440;
+          var parallaxMult = vwScroll >= 1024 ? 1 : 0.42;
+          for (var sf = 0; sf < scrollFloatTargets.length; sf++) {
+            var item = scrollFloatTargets[sf];
+            var ir = item.el.getBoundingClientRect();
+            if (ir.bottom > -180 && ir.top < vh + 180) {
+              var centerNorm = ((ir.top + ir.height * 0.5) / vh) - 0.5;
+              var clamped = Math.max(-1, Math.min(1, centerNorm));
+              var targetDy = clamped * item.rangeY * parallaxMult;
+              var targetDx = clamped * item.rangeX * parallaxMult;
+              item.curY += (targetDy - item.curY) * 0.052;
+              item.curX += (targetDx - item.curX) * 0.052;
+              item.el.style.translate = item.curX.toFixed(1) + 'px ' + item.curY.toFixed(1) + 'px';
+            }
+          }
+
+          for (var gp = 0; gp < scrollGlowPanels.length; gp++) {
+            var panel = scrollGlowPanels[gp];
+            var pr = panel.getBoundingClientRect();
+            if (pr.bottom > -40 && pr.top < vh + 40) {
+              var gNorm = ((pr.top + pr.height * 0.5) / vh) - 0.5;
+              var glowAmt = Math.max(0, 1 - Math.abs(gNorm) * 1.65);
+              panel.style.setProperty('--scroll-glow', glowAmt.toFixed(3));
+            }
+          }
+
+          for (var im = 0; im < scrollImgTargets.length; im++) {
+            var imgItem = scrollImgTargets[im];
+            var mr = imgItem.el.getBoundingClientRect();
+            if (mr.bottom > -100 && mr.top < vh + 100) {
+              var norm = ((mr.top + mr.height * 0.5) / vh) - 0.5;
+              var clampedImg = Math.max(-1, Math.min(1, norm));
+              var targetZoom = 1.05 + (1 - Math.abs(clampedImg)) * (imgItem.strength * 0.72);
+              var targetPan = clampedImg * (imgItem.strength * -145);
+              imgItem.curZoom += (targetZoom - imgItem.curZoom) * 0.055;
+              imgItem.curPan += (targetPan - imgItem.curPan) * 0.055;
+              imgItem.el.style.transform = 'translate3d(0,' + imgItem.curPan.toFixed(1) + 'px,0) scale(' + imgItem.curZoom.toFixed(3) + ')';
+            }
+          }
+        }
+        requestAnimationFrame(smoothScrollTick);
+      }
+
       window.addEventListener('scroll', updateRailAndProgress, { passive: true });
       updateRailAndProgress();
+      requestAnimationFrame(smoothScrollTick);
 
-      // Custom cursor on desktop fine pointers
+      // Interactive pointer radial glassmorphism spotlight (--mx / --my) & custom cursor
+      var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      if (!reducedMotion && finePointer) {
+        document.querySelectorAll('.glass-panel, .countdown-tile, .nav-glass-dock').forEach(function (panel) {
+          panel.addEventListener('mousemove', function (e) {
+            var rect = panel.getBoundingClientRect();
+            panel.style.setProperty('--mx', (e.clientX - rect.left).toFixed(1) + 'px');
+            panel.style.setProperty('--my', (e.clientY - rect.top).toFixed(1) + 'px');
+          }, { passive: true });
+        });
+      }
+
       var cursor = document.getElementById('custom-cursor');
-      if (cursor && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+      if (cursor && !reducedMotion && finePointer) {
         document.addEventListener('mousemove', function (e) {
           cursor.style.left = e.clientX + 'px';
           cursor.style.top = e.clientY + 'px';
@@ -2583,13 +2873,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var heroR = isMobile ? vw * 0.68 : Math.min(vw * 0.49, vh * 0.66);
         var stops = [
           { t: 0.00, x: vw * 0.50, y: vh * (isMobile ? 1.26 : 1.38), r: heroR, pitch: 0.30, lon: 0.44, opacity: 1.0 },
-          { t: 0.12, x: isMobile ? vw * 0.50 : vw * 0.24, y: vh * 0.56, r: Math.min(vw, vh) * (isMobile ? 0.34 : 0.28), pitch: 0.28, lon: 0.98, opacity: 0.96 },
-          { t: 0.26, x: isMobile ? vw * 0.50 : vw * 0.76, y: vh * 0.54, r: Math.min(vw, vh) * (isMobile ? 0.34 : 0.29), pitch: 0.22, lon: -0.25, opacity: 0.94 },
-          { t: 0.41, x: vw * 0.50, y: vh * 0.52, r: Math.min(vw, vh) * (isMobile ? 0.38 : 0.34), pitch: 0.20, lon: -1.15, opacity: 0.92 },
-          { t: 0.56, x: isMobile ? vw * 0.50 : vw * 0.74, y: vh * 0.54, r: Math.min(vw, vh) * (isMobile ? 0.34 : 0.30), pitch: 0.34, lon: -2.05, opacity: 0.94 },
-          { t: 0.70, x: isMobile ? vw * 0.50 : vw * 0.25, y: vh * 0.55, r: Math.min(vw, vh) * (isMobile ? 0.32 : 0.28), pitch: 0.24, lon: -2.95, opacity: 0.92 },
-          { t: 0.85, x: isMobile ? vw * 0.50 : vw * 0.21, y: vh * 0.70, r: Math.min(vw, vh) * (isMobile ? 0.28 : 0.23), pitch: 0.28, lon: -3.65, opacity: 0.86 },
-          { t: 1.00, x: vw * 0.50, y: vh * (isMobile ? 1.22 : 1.32), r: heroR, pitch: 0.34, lon: -4.40, opacity: 1.0 }
+          { t: 0.10, x: isMobile ? vw * 0.50 : vw * 0.77, y: vh * 0.54, r: Math.min(vw, vh) * (isMobile ? 0.32 : 0.27), pitch: 0.24, lon: 1.15, opacity: 0.96 },
+          { t: 0.22, x: isMobile ? vw * 0.50 : vw * 0.23, y: vh * 0.55, r: Math.min(vw, vh) * (isMobile ? 0.34 : 0.28), pitch: 0.28, lon: 0.32, opacity: 0.96 },
+          { t: 0.34, x: isMobile ? vw * 0.50 : vw * 0.76, y: vh * 0.54, r: Math.min(vw, vh) * (isMobile ? 0.34 : 0.29), pitch: 0.22, lon: -0.45, opacity: 0.94 },
+          { t: 0.46, x: vw * 0.50, y: vh * 0.52, r: Math.min(vw, vh) * (isMobile ? 0.38 : 0.34), pitch: 0.20, lon: -1.25, opacity: 0.92 },
+          { t: 0.58, x: isMobile ? vw * 0.50 : vw * 0.75, y: vh * 0.54, r: Math.min(vw, vh) * (isMobile ? 0.34 : 0.30), pitch: 0.32, lon: -2.05, opacity: 0.94 },
+          { t: 0.70, x: isMobile ? vw * 0.50 : vw * 0.25, y: vh * 0.55, r: Math.min(vw, vh) * (isMobile ? 0.32 : 0.28), pitch: 0.25, lon: -2.85, opacity: 0.92 },
+          { t: 0.81, x: vw * 0.50, y: vh * 0.56, r: Math.min(vw, vh) * (isMobile ? 0.34 : 0.30), pitch: 0.22, lon: -3.50, opacity: 0.90 },
+          { t: 0.91, x: isMobile ? vw * 0.50 : vw * 0.22, y: vh * 0.68, r: Math.min(vw, vh) * (isMobile ? 0.28 : 0.24), pitch: 0.28, lon: -4.10, opacity: 0.88 },
+          { t: 1.00, x: vw * 0.50, y: vh * (isMobile ? 1.22 : 1.32), r: heroR, pitch: 0.34, lon: -4.75, opacity: 1.0 }
         ];
 
         var a = stops[0], b = stops[stops.length - 1];
@@ -3002,7 +3294,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               globeGroup.position.y = -((cur.y / vh) - 0.5) * visH;
               globeGroup.scale.setScalar((cur.r / vh) * visH);
 
-              var spinRate = reducedMotion ? 0 : 0.0016;
+              var spinRate = reducedMotion ? 0 : (0.0016 + smoothedScrollVel * 0.00045);
               if (activeCommitteeHover && committeeFocus[activeCommitteeHover]) {
                 var cf = committeeFocus[activeCommitteeHover];
                 if (cf.spinBoost && !reducedMotion) {
@@ -3030,7 +3322,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               var baseLon = cur.lon - autoSpin;
               globeGroup.rotation.y = baseLon + (committeeBlendLon - baseLon) * committeeBlendStrength;
-              globeGroup.rotation.x = cur.pitch;
+              globeGroup.rotation.x = cur.pitch + (reducedMotion ? 0 : smoothedScrollVel * 0.0011);
 
               if (!reducedMotion) {
                 var cShift = (t * 0.0032) % 1.0;
