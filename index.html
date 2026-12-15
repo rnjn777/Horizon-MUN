@@ -532,11 +532,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </a>
 
       <nav aria-label="Primary navigation" class="relative z-10 hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-[#030A18]/40 border border-white/[0.08]">
+        <a href="#prizepool" data-nav="prizepool" class="nav-pill-link font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">Prize Pool</a>
         <a href="#countdown" data-nav="countdown" class="nav-pill-link font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">Calendar</a>
-        <a href="#about" data-nav="about" class="nav-pill-link font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">About</a>
         <a href="#committees" data-nav="committees" class="nav-pill-link font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">Committees</a>
         <a href="#registration" data-nav="registration" class="nav-pill-link font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">Admissions</a>
         <a href="#faq" data-nav="faq" class="nav-pill-link font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">FAQ</a>
+        <a href="#notes" data-nav="notes" class="nav-pill-link font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">Notes</a>
       </nav>
 
       <div class="relative z-10 flex items-center">
@@ -638,9 +639,90 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Scroll Indicator over Earth's upper horizon -->
         <div style="--hero-delay:420ms;" class="hero-stagger mt-auto pt-12 sm:pt-20">
-          <a href="#countdown" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Scroll to Summit Countdown and Calendar" class="hero-float-arrow inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#06142C]/75 backdrop-blur-md text-white border border-white/25 hover:border-[#38BDF8] hover:bg-[#0D2754]/90 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+          <a href="#prizepool" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Scroll to 50K+ Prize Pool" class="hero-float-arrow inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#06142C]/75 backdrop-blur-md text-white border border-white/25 hover:border-[#38BDF8] hover:bg-[#0D2754]/90 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_downward</span>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02A — Prize Pool (50K+) -->
+    <section id="prizepool" class="bg-surface/35 backdrop-blur-sm border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
+        <div class="section-glass-wrap p-gutter-xl sm:p-gutter-2xl relative overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Left Column: 50K+ Display Stat & CTA -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg scroll-float" data-float="0.14">
+              <div class="flex flex-col items-start gap-gutter-xs">
+                <span class="eyebrow-pill">01 · Honours &amp; Rewards</span>
+                <div class="glass-panel w-full p-gutter-xl mt-gutter-xs border-accent-gold/35">
+                  <span class="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-accent-gold block mb-2">Total Prize Pool</span>
+                  <h2 class="leading-[0.9] uppercase">
+                    <span class="block font-headline text-[74px] sm:text-[92px] lg:text-[106px] tracking-[0.02em] text-chrome">50K+</span>
+                    <span class="block font-headline text-[34px] sm:text-[42px] tracking-[0.03em] text-gradient-blue mt-1">Prize Pool</span>
+                  </h2>
+                  <p class="font-body text-[15px] leading-[1.7] text-[#B9CAE6] mt-gutter-md">
+                    Competing across four dynamic committees on one online stage — rewarding standout diplomacy, research, crisis leadership, and parliamentary debate.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="magnetic-btn inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-6 py-3 rounded-full font-title font-bold text-[12px] uppercase tracking-[0.16em] shadow-[0_0_24px_rgba(232,74,56,0.34)] hover:bg-[#f15a48] transition-all">
+                  <span>Compete For Awards</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
+                </a>
+                <a href="#committees" class="inline-flex items-center gap-gutter-xs px-6 py-3 rounded-full border border-white/20 bg-[#081A3D]/60 backdrop-blur-md font-mono text-[11px] uppercase tracking-[0.16em] text-[#DCEBFF] hover:border-secondary hover:text-white transition-all">
+                  <span>View Committees</span>
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_downward</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: 3 Glassmorphic Reward Pillars -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md scroll-float" data-float="-0.14">
+              <article class="glass-panel p-gutter-lg flex items-start gap-gutter-md border-accent-gold/30">
+                <span class="w-11 h-11 rounded-xl bg-accent-gold/15 border border-accent-gold/45 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px] text-accent-gold" aria-hidden="true">emoji_events</span>
+                </span>
+                <div>
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-accent-gold block">01 · Top Delegate Honours</span>
+                  <h3 class="font-title font-extrabold text-[19px] text-white uppercase tracking-[-0.01em] mt-0.5">Best Delegate Recognition</h3>
+                  <p class="font-body text-[14.5px] leading-[1.65] text-[#B9CAE6] mt-1">
+                    Awarded to delegates demonstrating commanding policy research, coalition consensus, and decisive committee leadership.
+                  </p>
+                </div>
+              </article>
+
+              <article class="glass-panel p-gutter-lg flex items-start gap-gutter-md border-secondary/30">
+                <span class="w-11 h-11 rounded-xl bg-secondary/15 border border-secondary/45 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">military_tech</span>
+                </span>
+                <div>
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-secondary block">02 · Merit Distinctions</span>
+                  <h3 class="font-title font-extrabold text-[19px] text-white uppercase tracking-[-0.01em] mt-0.5">High Commendation &amp; Special Mentions</h3>
+                  <p class="font-body text-[14.5px] leading-[1.65] text-[#B9CAE6] mt-1">
+                    Celebrating persuasive floor debate, sharp crisis directives, legislative rebuttals, and analytical bidding discipline.
+                  </p>
+                </div>
+              </article>
+
+              <article class="glass-panel p-gutter-lg flex items-start gap-gutter-md border-primary/30">
+                <span class="w-11 h-11 rounded-xl bg-primary/15 border border-primary/45 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">workspace_premium</span>
+                </span>
+                <div>
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-primary block">03 · Four Committees</span>
+                  <h3 class="font-title font-extrabold text-[19px] text-white uppercase tracking-[-0.01em] mt-0.5">All 4 Committees Eligible</h3>
+                  <p class="font-body text-[14.5px] leading-[1.65] text-[#B9CAE6] mt-1">
+                    50K+ total prize pool distributed across UNSC, Lok Sabha, MCUCC, and IPL Auction. [Category-wise split confirmed by organisers.]
+                  </p>
+                </div>
+              </article>
+            </div>
+
+          </div>
         </div>
       </div>
     </section>
@@ -817,113 +899,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
           </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 03B — Founder's Note & Horizon MUN Note -->
-    <section id="notes" class="bg-surface/35 backdrop-blur-sm border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
-
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-white/10 pb-gutter-lg mb-gutter-xl">
-          <div data-reveal="left">
-            <span class="eyebrow-pill mb-gutter-sm">02 · Secretariat &amp; Leadership Dispatch</span>
-            <h2 class="leading-[1.0] uppercase mt-gutter-xs">
-              <span class="font-title font-black text-[34px] sm:text-[42px] lg:text-[48px] tracking-[-0.02em] text-chrome">Words Behind </span>
-              <span class="font-headline text-[42px] sm:text-[52px] lg:text-[62px] tracking-[0.02em] text-gradient-blue">The Horizon</span>
-            </h2>
-            <svg width="160" height="8" viewBox="0 0 160 8" fill="none" aria-hidden="true" class="svg-draw-line mt-gutter-sm">
-              <path d="M2 5C54 2 108 1.5 158 4" stroke="#E84A38" stroke-width="2.5" stroke-linecap="round"></path>
-            </svg>
-          </div>
-          <p class="font-body text-[15px] leading-[1.7] text-[#B9CAE6] max-w-md text-pretty" data-reveal="right" data-delay="100">
-            Perspectives from the conference founding desk and Secretariat on the vision guiding THE HORIZON MUN 2K27.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
-
-          <!-- Founder's Note (Ayaan Chawla) -->
-          <article data-reveal="left" data-delay="60" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-panel group relative lg:col-span-7 p-gutter-xl flex flex-col justify-between gap-gutter-lg border-accent-gold/40 hover:border-accent-gold/75 transition-colors duration-surface-enter">
-            <div class="flex flex-col gap-gutter-lg">
-              <header class="flex items-center justify-between gap-gutter-md border-b border-white/10 pb-gutter-md">
-                <div class="flex items-center gap-gutter-md">
-                  <span class="w-11 h-11 rounded-xl bg-accent-gold/15 border border-accent-gold/45 flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-[22px] text-accent-gold" aria-hidden="true">workspace_premium</span>
-                  </span>
-                  <div>
-                    <span class="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-accent-gold block mb-0.5">01 · Founder's Note</span>
-                    <h3 class="font-title font-black text-[26px] sm:text-[32px] leading-none tracking-[-0.02em] text-chrome">Ayaan Chawla</h3>
-                  </div>
-                </div>
-                <span class="rounded-full bg-[#091836] border border-accent-gold/40 px-4 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-accent-gold shrink-0">Founder</span>
-              </header>
-
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-stretch">
-                <div class="sm:col-span-5">
-                  <div class="h-full overflow-hidden rounded-xl border border-accent-gold/40 bg-[#040B1C] shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
-                    <img src="images/founder_ayaan_chawla.jpg" alt="Ayaan Chawla, Founder of Horizon MUN" data-img-parallax="0.10" class="scroll-img-parallax w-full h-full min-h-[260px] object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-                  </div>
-                </div>
-
-                <div class="sm:col-span-7 flex flex-col justify-center">
-                  <span class="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent-gold mb-gutter-sm block">About The Founder</span>
-                  <blockquote class="glass-panel relative rounded-xl border-l-2 border-l-accent-gold/80 p-gutter-lg">
-                    <span class="font-headline text-[42px] leading-none text-white/15 absolute top-3 right-4 select-none" aria-hidden="true">”</span>
-                    <p class="font-body text-[14.5px] sm:text-[15px] leading-[1.78] text-[#E6EEFC] text-pretty">
-                      “As the Founder of Horizon MUN, drawing upon my experience of 25+ Model United Nations conferences and internships, I aspire to establish a platform where knowledge transcends boundaries, diplomacy fosters understanding, and kindness prevails alongside conviction. My vision is to empower young voices, cultivate intellectual curiosity, nurture confident leaders, and instil the values of mutual respect, critical thinking, and global awareness, making every delegate’s experience meaningful, transformative, and truly unforgettable.”
-                    </p>
-                  </blockquote>
-                </div>
-              </div>
-            </div>
-
-            <footer class="pt-gutter-md border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
-              <div>
-                <p class="font-title font-extrabold text-[15px] uppercase tracking-[0.06em] text-white">Ayaan Chawla · Founder, Horizon MUN</p>
-                <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-secondary mt-0.5">25+ MUN Conferences &amp; Internships</p>
-              </div>
-              <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-accent-gold">03.01.2027</span>
-            </footer>
-          </article>
-
-          <!-- Horizon MUN Note -->
-          <article data-reveal="right" data-delay="140" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-panel group relative lg:col-span-5 p-gutter-xl flex flex-col justify-between gap-gutter-lg border-primary/35">
-            <div class="flex flex-col gap-gutter-md">
-              <header class="flex items-start justify-between gap-gutter-md border-b border-white/10 pb-gutter-md">
-                <div>
-                  <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-primary block mb-1.5">02 · Official Secretariat</span>
-                  <h3 class="font-title font-black text-[28px] sm:text-[34px] leading-none tracking-[-0.02em] uppercase text-chrome">Horizon MUN Note</h3>
-                </div>
-                <span class="material-symbols-outlined text-[36px] text-primary/85 transition-transform duration-300 group-hover:scale-110" aria-hidden="true">public</span>
-              </header>
-
-              <p class="font-body font-semibold text-[18px] leading-[1.6] text-white border-l-2 border-primary pl-4">
-                Built for rigorous deliberation and accessible participation across international diplomacy, national parliament, continuous crisis, and strategic bidding on one online stage.
-              </p>
-
-              <div class="flex flex-col gap-gutter-md font-body text-[15px] text-[#B9CAE6] leading-[1.75]">
-                <p>
-                  Conducted 100% online on 3 January 2027, the single-day format removes travel barriers so ambitious speakers and first-time delegates alike can step forward from anywhere.
-                </p>
-                <p>
-                  Portfolio allocations, Executive Board updates, and background guides will be released ahead of conference day — prepare boldly and claim your seat at the table.
-                </p>
-              </div>
-            </div>
-
-            <footer class="pt-gutter-md border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
-              <div>
-                <p class="font-title font-extrabold text-[15px] uppercase tracking-[0.06em] text-white">The Secretariat — Horizon MUN</p>
-                <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent-gold mt-1">[Secretariat Statement Customisable By Organisers]</p>
-              </div>
-              <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-primary hover:text-white transition-colors">
-                <span>Register</span>
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
-              </a>
-            </footer>
-          </article>
 
         </div>
       </div>
@@ -1909,6 +1884,113 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
+    <!-- SECTION 11 — Words Behind The Horizon (Founder's Note & Horizon MUN Note) -->
+    <section id="notes" class="bg-surface/35 backdrop-blur-sm border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-white/10 pb-gutter-lg mb-gutter-xl">
+          <div data-reveal="left">
+            <span class="eyebrow-pill mb-gutter-sm">10 · Secretariat &amp; Leadership Dispatch</span>
+            <h2 class="leading-[1.0] uppercase mt-gutter-xs">
+              <span class="font-title font-black text-[34px] sm:text-[42px] lg:text-[48px] tracking-[-0.02em] text-chrome">Words Behind </span>
+              <span class="font-headline text-[42px] sm:text-[52px] lg:text-[62px] tracking-[0.02em] text-gradient-blue">The Horizon</span>
+            </h2>
+            <svg width="160" height="8" viewBox="0 0 160 8" fill="none" aria-hidden="true" class="svg-draw-line mt-gutter-sm">
+              <path d="M2 5C54 2 108 1.5 158 4" stroke="#E84A38" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <p class="font-body text-[15px] leading-[1.7] text-[#B9CAE6] max-w-md text-pretty" data-reveal="right" data-delay="100">
+            Perspectives from the conference founding desk and Secretariat on the vision guiding THE HORIZON MUN 2K27.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+          <!-- Founder's Note (Ayaan Chawla) -->
+          <article data-reveal="left" data-delay="60" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-panel group relative lg:col-span-7 p-gutter-xl flex flex-col justify-between gap-gutter-lg border-accent-gold/40 hover:border-accent-gold/75 transition-colors duration-surface-enter">
+            <div class="flex flex-col gap-gutter-lg">
+              <header class="flex items-center justify-between gap-gutter-md border-b border-white/10 pb-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-11 h-11 rounded-xl bg-accent-gold/15 border border-accent-gold/45 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px] text-accent-gold" aria-hidden="true">workspace_premium</span>
+                  </span>
+                  <div>
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-accent-gold block mb-0.5">01 · Founder's Note</span>
+                    <h3 class="font-title font-black text-[26px] sm:text-[32px] leading-none tracking-[-0.02em] text-chrome">Ayaan Chawla</h3>
+                  </div>
+                </div>
+                <span class="rounded-full bg-[#091836] border border-accent-gold/40 px-4 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-accent-gold shrink-0">Founder</span>
+              </header>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-stretch">
+                <div class="sm:col-span-5">
+                  <div class="h-full overflow-hidden rounded-xl border border-accent-gold/40 bg-[#040B1C] shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
+                    <img src="images/founder_ayaan_chawla.jpg" alt="Ayaan Chawla, Founder of Horizon MUN" data-img-parallax="0.10" class="scroll-img-parallax w-full h-full min-h-[260px] object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                  </div>
+                </div>
+
+                <div class="sm:col-span-7 flex flex-col justify-center">
+                  <span class="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent-gold mb-gutter-sm block">About The Founder</span>
+                  <blockquote class="glass-panel relative rounded-xl border-l-2 border-l-accent-gold/80 p-gutter-lg">
+                    <span class="font-headline text-[42px] leading-none text-white/15 absolute top-3 right-4 select-none" aria-hidden="true">”</span>
+                    <p class="font-body text-[14.5px] sm:text-[15px] leading-[1.78] text-[#E6EEFC] text-pretty">
+                      “As the Founder of Horizon MUN, drawing upon my experience of 25+ Model United Nations conferences and internships, I aspire to establish a platform where knowledge transcends boundaries, diplomacy fosters understanding, and kindness prevails alongside conviction. My vision is to empower young voices, cultivate intellectual curiosity, nurture confident leaders, and instil the values of mutual respect, critical thinking, and global awareness, making every delegate’s experience meaningful, transformative, and truly unforgettable.”
+                    </p>
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+              <div>
+                <p class="font-title font-extrabold text-[15px] uppercase tracking-[0.06em] text-white">Ayaan Chawla · Founder, Horizon MUN</p>
+                <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-secondary mt-0.5">25+ MUN Conferences &amp; Internships</p>
+              </div>
+              <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-accent-gold">03.01.2027</span>
+            </footer>
+          </article>
+
+          <!-- Horizon MUN Note -->
+          <article data-reveal="right" data-delay="140" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-panel group relative lg:col-span-5 p-gutter-xl flex flex-col justify-between gap-gutter-lg border-primary/35">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md border-b border-white/10 pb-gutter-md">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-primary block mb-1.5">02 · Official Secretariat</span>
+                  <h3 class="font-title font-black text-[28px] sm:text-[34px] leading-none tracking-[-0.02em] uppercase text-chrome">Horizon MUN Note</h3>
+                </div>
+                <span class="material-symbols-outlined text-[36px] text-primary/85 transition-transform duration-300 group-hover:scale-110" aria-hidden="true">public</span>
+              </header>
+
+              <p class="font-body font-semibold text-[18px] leading-[1.6] text-white border-l-2 border-primary pl-4">
+                Built for rigorous deliberation and accessible participation across international diplomacy, national parliament, continuous crisis, and strategic bidding on one online stage.
+              </p>
+
+              <div class="flex flex-col gap-gutter-md font-body text-[15px] text-[#B9CAE6] leading-[1.75]">
+                <p>
+                  Conducted 100% online on 3 January 2027, the single-day format removes travel barriers so ambitious speakers and first-time delegates alike can step forward from anywhere.
+                </p>
+                <p>
+                  Portfolio allocations, Executive Board updates, and background guides will be released ahead of conference day — prepare boldly and claim your seat at the table.
+                </p>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-title font-extrabold text-[15px] uppercase tracking-[0.06em] text-white">The Secretariat — Horizon MUN</p>
+                <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent-gold mt-1">[Secretariat Statement Customisable By Organisers]</p>
+              </div>
+              <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-primary hover:text-white transition-colors">
+                <span>Register</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Editorial Footer -->
@@ -1920,15 +2002,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="#prizepool" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Prize Pool</a>
         <a href="#countdown" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Calendar</a>
         <a href="#about" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">About</a>
-        <a href="#notes" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Notes</a>
         <a href="#committees" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Committees</a>
         <a href="#protocols" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Protocols</a>
         <a href="#experience" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Experience</a>
         <a href="#roadmap" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Roadmap</a>
         <a href="#registration" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Admissions</a>
         <a href="#faq" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">FAQ</a>
+        <a href="#notes" class="font-label text-label-sm uppercase tracking-wider text-on-surface hover:text-secondary hover:underline transition-colors">Notes</a>
         <a href="https://forms.gle/XjzGb98BKzq7e3GW8" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm uppercase tracking-wider text-primary hover:underline">Register</a>
       </nav>
     </div>
@@ -2334,17 +2417,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var siteHeader = document.getElementById('site-header');
       var navPillLinks = document.querySelectorAll('.nav-pill-link[data-nav]');
       var navGroupMap = {
+        prizepool: 'prizepool',
         countdown: 'countdown',
-        about: 'about',
         committees: 'committees',
         protocols: 'committees',
         registration: 'registration',
-        faq: 'faq'
+        faq: 'faq',
+        notes: 'notes'
       };
       var progressBar = document.getElementById('scroll-progress-bar');
       var parallaxLayers = document.querySelectorAll('.parallax-layer');
       var railLinks = document.querySelectorAll('.rail-dot[data-rail]');
-      var sectionIds = ['hero', 'countdown', 'about', 'committees', 'protocols', 'experience', 'roadmap', 'registration', 'faq'];
+      var sectionIds = ['hero', 'prizepool', 'countdown', 'about', 'committees', 'protocols', 'experience', 'roadmap', 'registration', 'faq', 'notes'];
       var sectionEls = sectionIds.map(function (id) { return document.getElementById(id); });
 
       var lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
